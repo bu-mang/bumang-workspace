@@ -76,7 +76,7 @@ _마지막 갱신: 2026-11-29_
 
 - **정본 매니저**: `sql-dojo/CLAUDE.md` (루틴 프로토콜), 기획 `sql-dojo/PLANNING.md`
 - **성격**: 코드 제품이 **아니다.** Claude 가 출제·채점·기록하는 **학습 레포**. 진입점은 루트 스킬 `/sql-daily`.
-- **2026-11-29**: aloha-sql에서 갈라진 **학습 게임(SQL 듀오링고, Godot)의 이름이 `sql-dojo`가 됐다.** 엔진은 **Expo React Native**(같은 날, 스택 시그니처 안 — zentarot과 같은 쪽). **뼈대는 `sql-dojo/mobile/`**(Expo SDK 58 · expo-router · TS strict · pnpm hoisted · expo-sqlite). iOS·안드로이드 둘 다 출시, 위젯도 만든다. 영어·일본어·한국어. 사업 모델은 광고 + 1회 해금 또는 구독(미정). **내 서버 없음**(리그·친구·계정 없음) — 진행 기록은 안드로이드 자동 백업 · iCloud 키-값 저장소 · 수동 내보내기. 이 루틴과 게임의 관계(루틴을 게임으로 바꾸는지, 같이 두는지)는 열림. 이 레포는 아직 커밋이 없고 루틴도 한 번도 돌지 않았다.
+- **2026-11-29**: aloha-sql에서 갈라진 **학습 게임(SQL 듀오링고, Godot)의 이름이 `sql-dojo`가 됐다.** 엔진은 **Expo React Native**(같은 날, 스택 시그니처 안 — zentarot과 같은 쪽). **뼈대는 `sql-dojo/mobile/`**(Expo SDK 58 · expo-router · TS strict · pnpm hoisted · expo-sqlite). iOS·안드로이드 둘 다 출시, 위젯도 만든다. 영어·일본어·한국어. 사업 모델은 광고 + 1회 해금 또는 구독(미정). **내 서버 없음**(리그·친구·계정 없음) — 진행 기록은 안드로이드 자동 백업 · iCloud 키-값 저장소 · 수동 내보내기. 이 루틴과 게임의 관계(루틴을 게임으로 바꾸는지, 같이 두는지)는 열림. 루틴은 아직 한 번도 돌지 않았다(레포는 2026-11-29 첫 커밋과 함께 비공개 원격 `bu-mang/sql-dojo`를 만들었다).
 - **목표**: ① SQLD 합격(응시 회차 미정, 11월 가정) ② 시험과 별개로 SQL 활용능력.
 - **스택**: PostgreSQL 16 (Docker) · bash 채점기(결과셋 diff) · python3 숙련도(Leitner). 시험은 Oracle 문법이라 차이표를 이론 카드로 병행.
 - **포트**: PostgreSQL 5434
