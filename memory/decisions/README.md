@@ -31,7 +31,7 @@
 - [2026-10-11-engine-choice-payment-rule](2026-10-11-engine-choice-payment-rule.md) — **[폐기 2026-11-17 → Godot]** 게임 엔진 선택 규칙: **인앱결제·광고가 들어가면 Unity, 완전히 없을 때만 Godot.** aloha-sql 엔진 재검토 결과 Unity 유지("결제 붙이는 게 무섭다"). 함정: **유저의 취향 자체는 Godot 쪽**("GUI에 예속되지 않고 코드로 명시적으로") — 결제 없는 게임이면 Godot을 먼저 권할 것 · Godot 결제·광고 플러그인 현황은 미조사라 다음 적용 때 재확인
 - [2026-10-04-sql-game-unity](2026-10-04-sql-game-unity.md) — **[엔진은 2026-11-17 Godot으로, 플랫폼은 2026-11-27 데스크톱으로 뒤집힘]** SQL 학습 게임(6인 스타트업의 첫 데이터 분석가가 팀 요청을 SQL로 쳐냄 — 처음엔 8인, 2026-10-11에 줄임)을 **Unity 6 + C# + UI Toolkit + 내장 SQLite**로 가볍게. 모바일 세로 정본, 서버 없음, Steam은 보류. **스택 시그니처 이탈은 의도된 것** — Unity는 이 게임이 아니라 "나중에 큰 게임" 때문. 함정: **범위 팽창이 기본 성향**(대화 중 Steam 정본까지 부풀었다 되돌림) · SQLite엔 ROLLUP 없음(sql-dojo 문제 일부는 못 옮김) · 모바일 SQL 입력 UX가 최대 미지수. 레포 **`aloha-sql`**(게임 제목 "알로하 SQL: 눌라 섬 워케이션", 처음 이름 sql-office), 기획 정본은 `aloha-sql/PLANNING.md`(수익화·배경·섬 이름 등 이후 결정은 전부 그쪽)
 - [2026-10-03-small-server-node-ops](2026-10-03-small-server-node-ops.md) — 작은 EC2에서 Node 컨테이너 운영 규칙: 힙 상한은 `command`에(마이그레이션이 물려받지 않게), 진단 리포트는 **`--report-exclude-env` 필수**, 코어 덤프는 기록만, 로그는 호스트 마운트, 마이그레이션은 빌드된 JS(ts-node는 256MB 꽉 참), Next standalone엔 **sharp 필수**(없으면 원본을 조용히 내보냄). 함정: **한도 붙은 컨테이너 안에서 진단 node 금지**(본체를 죽임). **Amazon Linux 2023은 `--releasever=latest` 없이는 보안 패치가 안 들어옴** → 월 1회 systemd 타이머로 업데이트·재부팅. bumang-blog t4g.micro 전환의 근거
-- [2026-09-08-sql-dojo-routine](2026-09-08-sql-dojo-routine.md) — 학습 루틴(SQLD)도 **하위 레포 + 루트 스킬(`/sql-daily`)** 패턴. 실행 엔진 PostgreSQL 5434(SQLite 는 ROLLUP 없음). 함정: 이 레포 모멘텀은 커밋이 아니라 `progress/log.md` 날짜로 판정
+- [2026-09-08-sql-dojo-routine](2026-09-08-sql-dojo-routine.md) — **[2026-11-30 SQLD 합격, 매일 루틴은 그만둠 — 연습은 생각날 때]** 학습 루틴(SQLD)도 **하위 레포 + 루트 스킬(`/sql-daily`)** 패턴. 실행 엔진 PostgreSQL 5434(SQLite 는 ROLLUP 없음). 함정: 이 레포 모멘텀은 커밋이 아니라 `progress/log.md` 날짜로 판정
 - [2026-09-06-cloudflare-ssr-internal-route](2026-09-06-cloudflare-ssr-internal-route.md) — Cloudflare 뒤 SSR은 백엔드를 **내부 주소로 직행**(공개 도메인 재통과 금지). **`cf-connecting-ip`를 달고 Cloudflare를 다시 지나면 값 무관 403(error 1000)** → bumang-blog 글 상세 SSR 전면 장애. 서버용 내부 URL과 브라우저용 공개 URL 분리. 함정: fetch 실패 body 이중 읽기가 status를 덮어 "영원한 로딩"으로 위장
 - [2026-07-26-aws-account-hygiene](2026-07-26-aws-account-hygiene.md) — 2024년 EB 잔재(`Bumang-ket-env`) 정리. **관리형 서비스는 인스턴스가 아니라 부모(EB 환경·ASG)를 지운다** — 인스턴스만 종료하면 계속 부활. `-env` 접미사가 EB 힌트. 블로그 오리진은 Cloudflare 뒤라 DNS로 못 찾고 인증서·Host 헤더·인스턴스 타입(t4g.small vs t2.micro)으로 식별. **블로그는 이 계정에 없다** — 장애 대응 시 엉뚱한 계정에서 헤맬 위험(2026-11-20 확정: 커밋 이메일 계정 = 실험 계정, 블로그는 다른 이메일 계정). 공인 IPv4는 2024-02부터 유료. 함정: **Route 53 호스팅 영역은 쿼리 0건이어도 월 $0.50 고정** — 네임서버를 Cloudflare로 옮긴 뒤 남은 `bumang.xyz` 영역이 매달 청구되고 있었음
 - [2026-07-26-memory-sharding](2026-07-26-memory-sharding.md) — 결정 로그를 monolith에서 인덱스+1결정1파일로 분해. 압축(요약)이 아니라 계층화 — 총량과 상시 로드량을 분리해 로드량을 상수로 고정. 아카이브 트리거 = 인덱스 300줄
@@ -49,7 +49,7 @@
 - [bumang-blog](bumang-blog.md) — 정본 `bumang-blog/PLANNING.md`. 스택 시그니처에서 유일하게 이탈(TypeORM)
 - [ant-index](ant-index.md) — 정본 `ant-index/PLANNING.md`. 유일하게 LLM을 제품에 내장
 - [zentarot](zentarot.md) — 정본 `zentarot/PLANNING.md`. `packages/shared` zod 패턴이 이식 가치 최고
-- [sql-dojo](sql-dojo.md) — 정본 `sql-dojo/PLANNING.md`. 유일한 학습 루틴형 프로젝트, 진입점 `/sql-daily`
+- [sql-dojo](sql-dojo.md) — 정본 `sql-dojo/PLANNING.md`. ~~유일한 학습 루틴형 프로젝트~~ → 11-30 SQLD 합격 뒤 루틴형이 아님(게임 + 생각날 때 연습), 진입점 `/sql-daily`
 - [aloha-sql](aloha-sql.md) — 정본 `aloha-sql/PLANNING.md`. aloha(관계 기반 게임), 쉼 — zentarot 다음
 
 ## 규칙으로 승격됨 (본문 없음 — `CLAUDE.md`가 정본)

@@ -27,7 +27,7 @@ bumang-workspace/      # ← 여기 (로컬 경로는 ~/Work/private · 독립 g
 ├── ant-index/         # (독립 git repo) 주식 심리 지표
 ├── bumang-blog/       # (독립 git repo, 오케스트레이터) 개인 블로그
 ├── bumang-consulting/ # (독립 git repo, PRIVATE) 인생·커리어 상담 기록
-├── sql-dojo/          # (독립 git repo) SQL 듀오링고 모바일 게임(Expo) + 매일 아침 SQL 루틴 — SQLD 대비 + 활용
+├── sql-dojo/          # (독립 git repo) SQL 듀오링고 모바일 게임(Expo) + 생각날 때 푸는 SQL 연습 (SQLD 합격)
 └── zentarot/          # (독립 git repo, pnpm 모노레포) 타로 앱
 ```
 
@@ -61,7 +61,7 @@ bumang-workspace/      # ← 여기 (로컬 경로는 ~/Work/private · 독립 g
 - **`/commit-all`** — 커밋 안 된 변경을 레포별로 **커밋만** 한다(push 안 함). 비밀 점검·`Bumang-Cyber` identity·Conventional Commits. **커밋 규칙의 정본** — commit-push가 이 절차를 재사용. "커밋만 해줘"·"푸시 말고 커밋".
 - **`/commit-push`** — **커밋+푸시 통합 정본.** commit-all 절차로 커밋 + 전부 push. 커밋할 게 없으면 앞선 커밋만 push. "커밋푸시해줘"·"전부 push"·"다 밀어줘" 전부 여기로.
 - **`/push-repo <레포명>`** — 지목한 레포 하나만 push (좁은 용도).
-- **`/sql-daily [토픽|숫자|오답|모의고사|이론]`** — 아침 SQL 루틴. 출제·채점·진도 기록. 프로토콜 정본은 `sql-dojo/CLAUDE.md`. "sql 문제 내줘"·"오늘 sql".
+- **`/sql-daily [토픽|숫자|오답|모의고사|이론]`** — SQL 연습(생각날 때 — 2026-11-30 SQLD 합격 뒤 매일 루틴은 그만둠). 출제·채점·진도 기록. 프로토콜 정본은 `sql-dojo/CLAUDE.md`. "sql 문제 내줘"·"오늘 sql".
 - **`/write-blog-post`** — bumang.xyz 블로그 초안. `bumang-blog/BLOG_GUIDE.md`와 `bumang-blog/blog-references/`를 먼저 읽고 `bumang-blog/drafts/<슬러그>.md`에 쓴다. "블로그 글 써줘"·"이거 글로 남기자". (2026-11-29 블로그 레포에서 옮겨 옴)
 - **PreToolUse 훅** (`guard-push.js`) — 맨 `git push`를 막고 `push-personal.sh`로 안내한다(회사 토큰·계정으로 나가 403 나는 걸 미리 차단).
 - **PostToolUse 훅** (`segment-draft.js`) — `bumang-blog/drafts/*.md`를 저장했는데 아직 긴 줄글이면 "한 줄에 한 문장"으로 다시 나누라고 알려 준다.

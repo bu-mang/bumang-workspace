@@ -1,9 +1,9 @@
 ---
 name: sql-daily
-description: 매일 아침 SQL 문제 루틴 (SQLD 대비 + SQL 활용능력). "sql 문제 내줘", "오늘 sql", "sql 루틴 시작", "sql 공부하자", "아침 문제", "/sql-daily 윈도우함수"(토픽 집중), "/sql-daily 5"(문제 수), "/sql-daily 오답", "/sql-daily 모의고사", "/sql-daily 이론" 같은 요청에 사용. 출제·채점·진도 기록을 sql-dojo 레포에서 한다.
+description: 생각날 때 푸는 SQL 문제 연습 (SQL 활용능력 — SQLD는 2026-11-30 합격, 매일 루틴은 그만둠). "sql 문제 내줘", "오늘 sql", "sql 루틴 시작", "sql 공부하자", "아침 문제", "/sql-daily 윈도우함수"(토픽 집중), "/sql-daily 5"(문제 수), "/sql-daily 오답", "/sql-daily 모의고사", "/sql-daily 이론" 같은 요청에 사용. 출제·채점·진도 기록을 sql-dojo 레포에서 한다.
 ---
 
-# /sql-daily — 아침 SQL 루틴
+# /sql-daily — SQL 연습 (생각날 때)
 
 **프로토콜 정본은 `sql-dojo/CLAUDE.md` 의 "루틴 프로토콜"** 이다. 이 스킬은 진입점일 뿐, 규칙을 여기에 복제하지 않는다.
 
