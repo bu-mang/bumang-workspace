@@ -1,6 +1,6 @@
 ---
 name: push-repo
-description: 지정한 하위 레포 하나만 원격에 push한다. "zentarot push", "ant-index만 올려", "이 레포 push해", "bumang 백엔드 push" 같은 특정 레포 지목 요청에 사용. 전부 커밋·push할 땐 commit-push 스킬.
+description: 지정한 하위 레포 하나만 원격에 push한다. "zentarot push", "ant-index만 올려", "이 레포 push해", "bumang 백엔드 push", "블로그 프론트 배포", "백엔드만 배포해줘" 같은 특정 레포 지목 요청에 사용. 전부 커밋·push할 땐 commit-push 스킬.
 ---
 
 # 개별 레포 Push
@@ -21,6 +21,7 @@ description: 지정한 하위 레포 하나만 원격에 push한다. "zentarot p
    bash ~/Work/private/.claude/scripts/push-personal.sh <레포명>
    ```
 4. ⬆️ 완료 / ✗ 실패를 보고한다.
+   - **`bumang-blog-front`·`bumang-blog-backend`는 push가 곧 운영 배포다**(GitHub Actions, 5분 남짓). push 전에 한 줄 알리고, 보고할 때 `gh run list -R bu-mang/<레포> -L 1` 결과를 붙인다. 자세한 건 commit-push 스킬의 "배포가 따라오는 레포".
 
 ## 인증 (중요)
 - 반드시 **`push-personal.sh`**를 쓴다 — 개인계정(`bu-mang`) 전환→push→회사계정 복원을 자동 처리한다. `repos-push.sh` 직접 호출 시 회사 토큰으로 **403**. 배경은 commit-push 스킬의 "인증 배경" 절 참조.
