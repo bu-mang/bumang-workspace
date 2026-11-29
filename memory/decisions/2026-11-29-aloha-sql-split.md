@@ -5,7 +5,7 @@ metadata:
   type: decision
   scope: cross-project
   date: 2026-11-29
-  status: 확정(이름 둘, 학습 게임의 모양) · 레포 나누기는 열림
+  status: 확정 — aloha-sql 레포는 aloha, 학습 게임은 새 레포 sql-dojo(Expo). 원격 이름과 게임 제목만 열림
 ---
 
 # aloha-sql을 둘로 — sql-dojo(학습 게임)와 aloha(관계 게임)
@@ -19,7 +19,7 @@ metadata:
   - 장의 수가 정해져 있고 이야기 엔딩은 없다. "최선"은 별이 된다.
   - 경로 지도에서 요청 화면으로 간다. 데스크톱에서 무료로 공개한다. → **같은 날 모바일로 뒤집혔다.** 엔진은 Godot과 React Native 사이에서 고민 중이다.
 - **같은 날**: `aloha-sql` 레포는 aloha의 것으로 남긴다. 학습 게임은 새 프로젝트로 만든다. 유저: "aloha-sql은 aloha의 것으로 남길게. 새로운 프로젝트를 만들자."
-- aloha는 따로 둔다. 언제 시작할지는 미정이다.
+- aloha는 따로 둔다. 언제 시작할지는 미정이다. → 같은 날 정함: zentarot 다음([[2026-11-29-portfolio-next-aloha]]). SQL 데이터는 sql-dojo가 가져갔다(`sql-dojo/content/aloha/`).
 
 **이유**
 
