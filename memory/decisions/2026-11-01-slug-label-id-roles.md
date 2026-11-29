@@ -5,7 +5,7 @@ metadata:
   type: decision
   scope: portfolio
   date: 2026-11-01
-  status: 확정(bumang-blog 구현 완료·배포 전)
+  status: 확정(bumang-blog 배포·운영 DB 재배치 완료 2026-11-01)
 ---
 
 # 분류 키는 slug — id는 관계, label은 화면
@@ -31,5 +31,7 @@ metadata:
 - 수정 API: slug는 **명시했을 때만** 바꾼다(label만 고치면 slug 유지 = 링크 유지).
 - TypeORM은 unique 제약 이름을 해시로 만든다 → 마이그레이션의 제약 이름을 `DefaultNamingStrategy`와 같게 맞춰야 dev synchronize가 제약을 지웠다 다시 만들지 않는다.
 - **운영 DB 일회성 SQL은 로컬 리허설이 먼저**: 공개 API로 운영 모양 fixture를 만들어 docker postgres에서 마이그레이션 + SQL을 돌려 보고, 운영에서는 트랜잭션 + 검사 블록을 넣고 COMMIT은 사람이 한다.
+- **리허설 DB가 운영보다 깨끗하면 못 잡는다**: fixture가 번호를 지정해 넣은 뒤 `setval`로 시퀀스를 맞춰 둬서, 운영의 뒤처진 시퀀스(그룹 seq 6, 최대 id 7)를 재현 못 했다 → 운영 첫 실행이 새 그룹 INSERT에서 `duplicate key (id)=(7)`. 일회성 SQL에서 새 행을 넣기 전에 `setval(pg_get_serial_sequence(...), max(id))`를 넣는다. 시퀀스는 ROLLBACK돼도 안 되돌아간다.
+- **DBeaver는 같은 접속의 열린 트랜잭션에 이어서 실행한다**: COMMIT 안 한 드라이런이 남아 있으면 새 실행이 그 안에서 돈다(`there is already a transaction in progress` 경고). 운영 스크립트 직전엔 `ROLLBACK;`으로 접속을 비운다. 0단계 검사(이어 쓸 행의 id·이름 일치)가 이 경우를 잡아 4/7로 멈췄다.
 
 **다른 프로젝트**: zentarot(카드·스프레드)·ant-index에 분류 목록이 생기면 같은 규칙으로 시작한다. Drizzle이면 `text('slug').notNull().unique()`.
