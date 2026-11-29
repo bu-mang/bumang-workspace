@@ -22,6 +22,7 @@ bumang-workspace/      # ← 여기 (로컬 경로는 ~/Work/private · 독립 g
 ├── memory/            # 비서의 장기기억 — 의사결정·성향 (보임, 안 휘발)
 │   ├── preferences.md
 │   └── decisions/     #   README.md = 인덱스(항상 로드) + 1결정 1파일(온디맨드)
+├── algorithms/        # (독립 git repo, 비공개) C로 자료구조 직접 구현 → C++ — 취미, 포트폴리오 순서 밖. 목표 PCCP Lv.3+
 ├── aloha-sql/         # (독립 git repo, Godot — 2026-11-26 Unity에서 옮김) aloha — 눌라 섬의 관계 기반 게임 (쉼, zentarot 다음)
 ├── ant-index/         # (독립 git repo) 주식 심리 지표
 ├── bumang-blog/       # (독립 git repo, 오케스트레이터) 개인 블로그
