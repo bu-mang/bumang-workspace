@@ -5,7 +5,7 @@ metadata:
   type: decision
   scope: portfolio
   date: 2026-10-11
-  status: 확정
+  status: 폐기
 ---
 
 # 게임 엔진은 결제 유무로 고른다 — 결제가 있으면 Unity, 없을 때만 Godot
@@ -26,4 +26,4 @@ metadata:
 - **Godot의 결제·광고 플러그인 현황은 조사하지 않았다.** Claude가 아는 예전 상태를 근거로 한 판단이다. 이 규칙을 다음에 적용할 때는 그 시점의 상태를 먼저 확인한다 — 공식 지원이 생겼다면 규칙이 바뀔 수 있다.
 - Unity에 남는 대신 코드 중심으로 짠다: 화면은 UI Toolkit, 로직은 순수 C#, 장면에 손으로 배치하는 것은 최소로.
 
-**상태**: 확정. 세부 경과는 `aloha-sql/PLANNING.md`의 2026-10-11 "엔진 재검토" 항목.
+**상태**: **폐기 (2026-11-17)** — 유저가 규칙을 없앴고 aloha-sql은 Godot으로 간다([[2026-11-17-aloha-sql-godot]]). 세부 경과는 `aloha-sql/PLANNING.md`의 2026-10-11 "엔진 재검토" 항목.
