@@ -51,7 +51,9 @@ bumang-workspace/      # ← 여기 (로컬 경로는 ~/Work/private · 독립 g
 
 ## 매니저 도구 (스킬 · 훅)
 
-이 루트에서 쓸 수 있는 자체 도구들. 스크립트 실체는 `.claude/scripts/`, 스킬 정의는 `.claude/skills/`.
+이 루트에서 쓸 수 있는 자체 도구들. 스크립트 실체는 `.claude/scripts/`, 스킬 정의는 `.claude/skills/`, 훅은 `.claude/hooks/`.
+
+> **개인 스킬·훅·에이전트는 전부 여기(`.claude/`)에 둔다**(2026-11-29 일원화, [[2026-11-29-personal-tools-at-root]]). 스킬과 훅은 세션을 연 폴더 기준으로만 로드돼서, 하위 레포에 두면 이 지휘소에서 안 보인다. 에이전트는 `.claude/agents/<이름>.md`(맨 위에 `name`·`description` 머리말). **이 레포는 공개다** — 사적인 내용이 담긴 도구는 넣지 않는다. 회사와 같이 쓰는 `~/.claude/`에도 넣지 않는다.
 
 - **SessionStart 훅** (`session-brief.sh`) — 세션 열 때 하위 레포의 오늘자 활동 상태(🔥/🌱/💤)를 git에서 즉석 생성해 브리핑으로 주입. 자동 실행.
 - **`/pull-all`** — 하위 레포 전부 `git pull --ff-only`로 안전 최신화. dirty/diverged는 건너뜀. (레포명 주면 그것만)
@@ -59,6 +61,10 @@ bumang-workspace/      # ← 여기 (로컬 경로는 ~/Work/private · 독립 g
 - **`/commit-push`** — **커밋+푸시 통합 정본.** commit-all 절차로 커밋 + 전부 push. 커밋할 게 없으면 앞선 커밋만 push. "커밋푸시해줘"·"전부 push"·"다 밀어줘" 전부 여기로.
 - **`/push-repo <레포명>`** — 지목한 레포 하나만 push (좁은 용도).
 - **`/sql-daily [토픽|숫자|오답|모의고사|이론]`** — 아침 SQL 루틴. 출제·채점·진도 기록. 프로토콜 정본은 `sql-dojo/CLAUDE.md`. "sql 문제 내줘"·"오늘 sql".
+- **`/write-blog-post`** — bumang.xyz 블로그 초안. `bumang-blog/BLOG_GUIDE.md`와 `bumang-blog/blog-references/`를 먼저 읽고 `bumang-blog/drafts/<슬러그>.md`에 쓴다. "블로그 글 써줘"·"이거 글로 남기자". (2026-11-29 블로그 레포에서 옮겨 옴)
+- **PreToolUse 훅** (`guard-push.js`) — 맨 `git push`를 막고 `push-personal.sh`로 안내한다(회사 토큰·계정으로 나가 403 나는 걸 미리 차단).
+- **PostToolUse 훅** (`segment-draft.js`) — `bumang-blog/drafts/*.md`를 저장했는데 아직 긴 줄글이면 "한 줄에 한 문장"으로 다시 나누라고 알려 준다.
+- 블로그 배포: 따로 스킬이 없다. **`bumang-blog-front`·`bumang-blog-backend`는 push가 곧 운영 배포**라 `/commit-push`·`/push-repo`가 push 전에 알리고 GitHub Actions 결과를 보고한다(옛 `deploy-bumang`을 합침).
 
 **인증 (반드시 지킬 것):** 이 루트 레포는 전부 **`bu-mang`(개인) 소유**인데 머신 기본 gh 계정은 **회사(`bhjeong-camfit`)**이고 셸에 `GITHUB_TOKEN`(회사 토큰)이 있어 그냥 push하면 **403**. 그래서 push는 **반드시 `push-personal.sh`**로 한다 — `GITHUB_TOKEN`을 이 프로세스에서만 unset → gh 활성계정을 `bu-mang`으로 전환 → push → **원래 계정 자동 복원**. `repos-push.sh`를 직접 부르지 말 것. `~/.zshrc`의 `GITHUB_TOKEN`은 **절대 지우지 않는다**(Camfit 셋업 산물).
 

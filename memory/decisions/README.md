@@ -13,6 +13,7 @@
 
 ## 크로스프로젝트 결정 (최신순)
 
+- [2026-11-29-personal-tools-at-root](2026-11-29-personal-tools-at-root.md) — **개인 스킬·훅·에이전트는 전부 루트 `.claude/`에.** 블로그의 `write-blog-post`·`segment-draft`(대상을 `bumang-blog/drafts/`로 좁힘)·push 가드(`guard-push.js`로 넓힘)를 루트로 올림 · **`deploy-bumang`은 없애고 "프론트·백엔드 push = 운영 배포"를 `commit-push`·`push-repo`에 합침** · `ant-index`의 `frontend.md`는 머리말 없는 사양서라 `docs/`로. 이유: 스킬·훅은 세션을 연 폴더 기준이라 지휘소에서 안 보였다. **헌법([[2026-07-06-thin-lens-boundary]]) 1·2항을 뒤집음.** 함정: **루트 레포는 공개** · `bumang-blog/` 안에서 연 세션엔 안 보임 · 백엔드는 파일 하나짜리 커밋도 배포가 돈다
 - [2026-11-29-portfolio-next-aloha](2026-11-29-portfolio-next-aloha.md) — **zentarot 다음은 aloha.** 순서: **sql-dojo → zentarot → aloha → 포토카드**(포토카드 4번째는 Claude가 읽은 것). aloha는 두 프로젝트 동안 쉰다. 함정(확인 전): 세계의 정본은 aloha인데 세계를 키우는 건 sql-dojo — 바뀐 설정을 aloha에도 적을 것 · 쉬는 동안 Godot·godot-sqlite 버전 · SQL 없는 핵심 루프 미정 · 판매 방식 흔들림 · 키보드 테스트 파일 정리 남음 · "끝"의 기준 없음
 - [2026-11-29-portfolio-next-photocard](2026-11-29-portfolio-next-photocard.md) — **zentarot 다음은 '포토카드' 만들기 앱.** 순서: **sql-dojo → zentarot → 포토카드** → **같은 날 aloha가 zentarot 다음에 들어와 4번째로 밀림.** 아직 폴더 없음. 넘어갈 자산: zentarot의 카드 렌더링(Skia, 뒤집기·기울이기 → 홀로그램 효과), sql-dojo의 위젯·결제·다국어. 함정(확인 전): 서버 여부가 모양을 가름 · 나누기를 넣으면 사용자 생성 콘텐츠 규칙·초상권 · 인쇄 크기 · ~~aloha가 순서에 없음~~(같은 날 정함)
 - [2026-11-29-portfolio-next-zentarot](2026-11-29-portfolio-next-zentarot.md) — **sql-dojo가 끝나면 zentarot을 다시 시작한다. zentarot은 서버를 둔다**(이미 `apps/api` NestJS가 있음 — 실제 배포·운영의 뜻. sql-dojo는 서버 없음). 넘어갈 자산: 위젯·광고·결제·iCloud 등 네이티브 경험, 다국어, 스토어 절차. 함정: **Expo SDK 56 → 58 단계 업그레이드** · 계정이 생기면 앱 안 계정 삭제·Apple 로그인·개인정보처리방침 · 배포 위치(블로그 t4g.micro는 빠듯) · "끝"의 기준 없음
@@ -36,7 +37,7 @@
 - [2026-07-12-plugin-optout-per-repo](2026-07-12-plugin-optout-per-repo.md) — 회사 플러그인 차단은 레포별 `false` 유지, 전역 반전안 기각(회사 repo에서 켜는 걸 잊는 쪽이 더 위험). cpf엔 대화록 업로드 Stop 훅이 있어 실질 방어선
 - [2026-07-11-planning-first](2026-07-11-planning-first.md) — "코드 제로투원" 버리고 기획 구체화 우선. 기획 정본은 각 repo `PLANNING.md`, 실행은 repo `CLAUDE.md`, 크로스프로젝트만 여기
 - [2026-07-11-workbook-disable](2026-07-11-workbook-disable.md) — workbook 플러그인을 개인 레포 4곳 전부에서 `false`. 설정은 상위로 캐스케이드 안 되므로 중첩 repo도 각각 필요
-- [2026-07-06-thin-lens-boundary](2026-07-06-thin-lens-boundary.md) — **이 워크스페이스의 헌법.** 매니저는 얇은 고고도 렌즈, 정본은 현장, 미러링 안 함. 스킬·훅은 cwd-scoped라 작업축/맥락축 분리. 자동화는 "3번 쌓이면" 규칙
+- [2026-07-06-thin-lens-boundary](2026-07-06-thin-lens-boundary.md) — **이 워크스페이스의 헌법.** (**1·2항 "스킬·훅은 제자리, 작업은 도구가 사는 곳에서"는 2026-11-29 뒤집힘** → [[2026-11-29-personal-tools-at-root]]) 매니저는 얇은 고고도 렌즈, 정본은 현장, 미러링 안 함. 스킬·훅은 cwd-scoped라 작업축/맥락축 분리. 자동화는 "3번 쌓이면" 규칙
 - [2026-07-06-workspace-git-repo](2026-07-06-workspace-git-repo.md) — 루트를 독립 repo `bu-mang/bumang-workspace`(**PUBLIC**)로. `.gitignore` 화이트리스트로 하위 레포 자동 제외. 로컬 경로는 여전히 `~/Work/private`(하드코딩 14곳)
 - [2026-07-06-github-multi-account](2026-07-06-github-multi-account.md) — 개인 레포 push는 계정 전환 필수(회사 `GITHUB_TOKEN`이 gh 키링보다 우선 → 403). `push-personal.sh` 경유. 함정: 토큰 있으면 `gh auth switch`가 no-op
 - [2026-07-05-visible-memory](2026-07-05-visible-memory.md) — 루트를 지휘소로, 장기기억은 보이는 `memory/`가 정본. 네이티브 메모리는 포인터로 격하
