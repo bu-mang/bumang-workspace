@@ -5,7 +5,7 @@ metadata:
   type: decision
   scope: portfolio
   date: 2026-11-29
-  status: 확정(순서, 서버를 둔다) · "끝"의 기준과 배포 위치는 열림
+  status: 확정(순서, 서버를 둔다) · "끝"의 기준과 배포 위치는 열림 · 2026-11-30 서버 스택은 Kotlin + Spring Boot로(2027년 하반기, [[2026-11-30-zentarot-server-spring]])
 ---
 
 # sql-dojo 다음은 zentarot — zentarot은 서버를 둔다

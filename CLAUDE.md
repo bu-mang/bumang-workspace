@@ -86,7 +86,7 @@ bumang-workspace/      # ← 여기 (로컬 경로는 ~/Work/private · 독립 g
 
 여러 프로젝트에 반복되는 조합. 새 프로젝트를 시작할 때의 사실상 디폴트:
 
-- **백엔드**: NestJS
+- **백엔드**: NestJS (zentarot은 2027년 하반기에 Kotlin + Spring Boot로 — 의도된 이탈, [[2026-11-30-zentarot-server-spring]])
 - **DB**: PostgreSQL + **Drizzle ORM** (bumang-blog만 예외적으로 TypeORM — 가장 오래된 프로젝트라 그렇다. 마이그레이션 후보.)
 - **프론트**: Next.js (앱은 Expo React Native)
 - **언어/규율**: TypeScript strict, 한국어 우선(코드·문서·커밋), Conventional Commits
