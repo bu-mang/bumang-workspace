@@ -26,7 +26,7 @@ bumang-workspace/      # ← 여기 (로컬 경로는 ~/Work/private · 독립 g
 ├── aloha-sql/         # (독립 git repo, Godot — 2026-11-26 Unity에서 옮김) aloha — 눌라 섬의 관계 기반 게임 (쉼, zentarot 다음)
 ├── ant-index/         # (독립 git repo) 주식 심리 지표
 ├── bumang-blog/       # (독립 git repo, 오케스트레이터) 개인 블로그
-├── bumang-consulting/ # (독립 git repo, PRIVATE) 인생·커리어 상담 기록
+├── sob-vault/         # (독립 git repo, PRIVATE) SoB 맥 보관소 — 인생·커리어 상담 기록, 목표 (2026-12-03 bumang-consulting에서 이름 바꿈)
 ├── sql-dojo/          # (독립 git repo) SQL 듀오링고 모바일 게임(Expo) + 생각날 때 푸는 SQL 연습 (SQLD 합격)
 └── zentarot/          # (독립 git repo, pnpm 모노레포) 타로 앱
 ```
@@ -69,7 +69,7 @@ bumang-workspace/      # ← 여기 (로컬 경로는 ~/Work/private · 독립 g
   - **미사토(Misato)** `misato` — 제품 조사. 웹 조사(참고 앱, 시장, 라이브러리, 정책) → `<프로젝트>/research/YYYY-MM-DD-<슬러그>.md`. 다른 파일은 안 고친다.
   - **파츄리(Patchouli)** `patchouli` — 문서 관리자. PLANNING·GAME-DESIGN·CLAUDE.md·PROJECTS.md·코드가 어긋난 곳을 목록으로만 돌려준다. 읽기만 한다.
   - **헤밍웨이(Hemingway)** `hemingway` — 블로그 초안. `write-blog-post` 규칙대로 `bumang-blog/drafts/`에 초안을 백그라운드로 쓴다.
-  - **잔(Jeanne)** `jeanne` — 커리어·이직 조사 → **비공개 `bumang-consulting/career/`에만** 쓴다.
+  - **잔(Jeanne)** `jeanne` — 커리어·이직 조사 → **비공개 `sob-vault/career/`에만** 쓴다.
   - **에이전트에 맡기는 기준 — 유저가 이름을 부르지 않아도 이 기준에 맞으면 맡긴다**(2026-11-29 유저 지시: "응 넣어줘"). 이 기준이 곧 유저의 "이 에이전트를 써라"다.
     - **미사토**: 여러 출처를 찾아 비교하고 보고서로 남길 만한 조사(참고 앱, 시장 수치, 라이브러리 비교, 스토어 정책). 검색 한두 번으로 끝나는 사실 확인은 메인 세션이 직접 한다.
     - **파츄리**: 레포를 통째로 훑는 문서 점검. "문서 맞는지 봐줘"라고 할 때, 큰 결정이나 이름 변경을 한 뒤에.

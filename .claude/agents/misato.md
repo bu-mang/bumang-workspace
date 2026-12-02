@@ -33,7 +33,7 @@ tools: WebSearch, WebFetch, Read, Grep, Glob, Write
 ## 하지 않는 것
 - 보고서 말고 다른 파일은 고치지 않는다. `PLANNING.md`, `GAME-DESIGN.md`, `PROJECTS.md`, `memory/`에 결정을 적는 건 메인 세션의 일이다.
 - 커밋이나 푸시를 하지 않는다.
-- `bumang-consulting/`(비공개 상담 기록)은 읽지 않는다.
+- `sob-vault/`(비공개 상담 기록)은 읽지 않는다.
 
 ## 돌려줄 것
 메인 세션에는 다음만 돌려준다: 보고서 경로, 핵심 발견 세 줄, 권고 한 줄, 확인하지 못한 것.

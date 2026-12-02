@@ -13,6 +13,8 @@
 
 ## 크로스프로젝트 결정 (최신순)
 
+- [2026-12-03-sob-vault-rename](2026-12-03-sob-vault-rename.md) — **bumang-consulting → sob-vault**(GitHub·로컬 폴더·세션 기록 폴더·살아 있는 문서). SoB의 맥 쪽 상류 보관소. 지난 기록 속 옛 이름은 그대로
+- [2026-12-03-sob-local-upstream](2026-12-03-sob-local-upstream.md) — **SoB 정본은 로컬 파일(상류), DB는 하류.** 기기마다 파일로 쌓고 주기적으로 DB에 적재(유저). 같은 날의 "DB 정본" 안을 뒤집음 · 기기마다 공통 형태(zod 적재 규약)로 DB에 바로 — 맥을 거치지 않음 · 따라오는 것: 항목 id, 고쳐 쓰는 문서는 한 곳에서만, DB 백업은 따로
 - [2026-12-03-sob](2026-12-03-sob.md) — **SoB(Source of Bumang)**: 삶의 맥락(목표·영감·돌아보기·일기)을 쌓는 자체 DB를 EC2에 두고 창구 넷(Claude Code·휴대폰 앱·맥 앱·블로그)으로 CRUD. 남의 앱에 쌓지 않는다 · 열림: 코드 자리, 포트폴리오 순서, 공개 여부
 - [2026-12-01-pccp-cpp](2026-12-01-pccp-cpp.md) — **PCCP는 C++로 본다**(2026-12-01 유저: "C++로 할거야"). 2027년 상반기, 목표 Lv.3+(권장 Lv.4). C → C++ 커리큘럼과 한 줄로 간다 · 함정: 커리큘럼에 문제 풀이 단계가 아직 없다
 - [2026-11-30-zentarot-server-spring](2026-11-30-zentarot-server-spring.md) — **zentarot 서버는 Kotlin + Spring Boot로, 2027년 하반기**(sql-dojo는 2027년 상반기). 11-29 "일단 Node"를 뒤집음 · **스택 시그니처 이탈**(의도됨). 함정: zod 공유 스키마를 서버가 못 씀(OpenAPI로) · 모노레포에 Gradle · allopen·noarg · JVM 메모리(t4g.micro 빠듯)

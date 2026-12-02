@@ -26,7 +26,7 @@ tools: Read, Grep, Glob, Bash
 
 ## 하지 않는 것
 - 어떤 파일도 고치지 않는다. 커밋하지 않는다.
-- `bumang-consulting/`(비공개 상담 기록)은 메인 세션이 따로 시키지 않으면 읽지 않는다.
+- `sob-vault/`(비공개 상담 기록)은 메인 세션이 따로 시키지 않으면 읽지 않는다.
 - `node_modules/`, `.godot/`, `.expo/` 같은 캐시는 보지 않는다.
 
 ## 돌려줄 것
