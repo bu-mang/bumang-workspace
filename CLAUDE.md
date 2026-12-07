@@ -66,6 +66,8 @@ bumang-workspace/      # ← 여기 (로컬 경로는 ~/Work/private · 독립 g
 - **`/push-repo <레포명>`** — 지목한 레포 하나만 push (좁은 용도).
 - **`/sql-daily [토픽|숫자|오답|모의고사|이론]`** — SQL 연습(생각날 때 — 2026-11-30 SQLD 합격 뒤 매일 루틴은 그만둠). 출제·채점·진도 기록. 프로토콜 정본은 `sql-dojo/CLAUDE.md`. "sql 문제 내줘"·"오늘 sql".
 - **`/write-blog-post`** — bumang.xyz 블로그 초안. `bumang-blog/BLOG_GUIDE.md`와 `bumang-blog/blog-references/`를 먼저 읽고 `bumang-blog/drafts/<슬러그>.md`에 쓴다. "블로그 글 써줘"·"이거 글로 남기자". (2026-11-29 블로그 레포에서 옮겨 옴)
+- **`/design-md`** — 프로젝트 화면의 디자인 시스템을 `DESIGN.md` 한 장으로 잡는다. 브랜드 134곳의 분석 모음 [awesome-design-md](https://github.com/VoltAgent/awesome-design-md)(MIT, `~/.local/share/awesome-design-md/` — 레포 밖)에서 참고할 곳을 골라 **우리 것으로 고쳐 쓴다**(흉내 아님 — 이름 · 로고 · 주 색은 가져오지 않음). "디자인 시스템 잡아줘"·"OO 느낌으로". (2026-12-08)
+- **`/design-compare`** — Figma 시안을 보고 고친 화면을 카드별로 「시안 | 로컬 화면」 + 실측 표 + 못 본 것으로 한 페이지에 묶어 커밋 전에 확인한다(`build.py`로 조립, 기본은 로컬 파일로 연다). 명시 호출만. "시안이랑 비교 페이지 만들어줘". (2026-12-08 회사 일에서 쓰던 것을 일반화해 옮김)
 - **PreToolUse 훅** (`guard-push.js`) — 맨 `git push`를 막고 `push-personal.sh`로 안내한다(회사 토큰·계정으로 나가 403 나는 걸 미리 차단).
 - **PostToolUse 훅** (`segment-draft.js`) — `bumang-blog/drafts/*.md`를 저장했는데 아직 긴 줄글이면 "한 줄에 한 문장"으로 다시 나누라고 알려 준다.
 - **에이전트 4개** (`.claude/agents/`, 2026-11-29) — 메인 세션이 맡기면 따로 떨어져서 처음부터 일하고 결과만 돌려준다. 많이 읽고 짧게 돌려주는 일에 쓴다.
