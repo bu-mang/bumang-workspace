@@ -13,6 +13,7 @@
 
 ## 크로스프로젝트 결정 (최신순)
 
+- [2026-12-07-private-personal-config](2026-12-07-private-personal-config.md) — **bumang-workspace 안에서 연 세션은 전부 개인 설정(`~/.claude-personal`)·개인 계정으로**(`.envrc` + direnv). SoB MCP를 지휘소에서도 쓰려고 · MCP는 개인 설정에만 등록(회사 `~/.claude`엔 없음). 함정: 터미널에서 켤 때만 · 권한 모드 auto·모델·플러그인 figma/eli5·스킬 ego-browser는 개인 설정에 없음(권한 모드는 유저가 직접) · 지난 세션 기록은 `~/.claude`에 남음
 - [2026-12-03-sob-build-now](2026-12-03-sob-build-now.md) — **SoB를 지금 🔥로 만든다**(sql-dojo의 🔥를 넘겨받음). 코드 레포 **`sources-of-bumang`**. 동기화는 자동 주 1회 + 명시적 요청, 휴대폰의 링크·영상은 바로 · 레포는 공개 · 열림: DB 자리, 도메인
 - [2026-12-03-sob-vault-rename](2026-12-03-sob-vault-rename.md) — **bumang-consulting → sob-vault**(GitHub·로컬 폴더·세션 기록 폴더·살아 있는 문서). SoB의 맥 쪽 상류 보관소. 지난 기록 속 옛 이름은 그대로
 - [2026-12-03-sob-local-upstream](2026-12-03-sob-local-upstream.md) — **SoB 정본은 로컬 파일(상류), DB는 하류.** 기기마다 파일로 쌓고 주기적으로 DB에 적재(유저). 같은 날의 "DB 정본" 안을 뒤집음 · 기기마다 공통 형태(zod 적재 규약)로 DB에 바로 — 맥을 거치지 않음 · 따라오는 것: 항목 id, 고쳐 쓰는 문서는 한 곳에서만, DB 백업은 따로

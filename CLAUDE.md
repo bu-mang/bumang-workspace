@@ -32,6 +32,8 @@ bumang-workspace/      # ← 여기 (로컬 경로는 ~/Work/private · 독립 g
 └── zentarot/          # (독립 git repo, pnpm 모노레포) 타로 앱
 ```
 
+**Claude 설정은 개인 것으로 돈다.** 이 폴더(와 그 아래)에서 터미널로 켠 `claude`는 `.envrc`(direnv)로 **`~/.claude-personal`(개인 설정 · 개인 계정)**을 쓴다. 회사와 같이 쓰는 `~/.claude`는 이 폴더 밖(회사 일)에서만 쓴다. 개인 기록을 읽는 SoB MCP(`sob`)는 개인 설정에만 등록돼 있다. 근거 [[2026-12-07-private-personal-config]].
+
 **모든 하위 프로젝트는 각자 독립 git repo다. bumang-workspace 루트도 별개의 git repo**(매니저 레이어만 추적 — CLAUDE.md·PROJECTS.md·memory/·.claude/. 하위 레포는 `.gitignore`의 화이트리스트로 제외돼 절대 섞이지 않는다). 매니저는 하위 repo를 임의로 커밋하지 않는다 — 코드 작업은 해당 repo 안에서, 사용자가 명시적으로 요청할 때만.
 
 ## 비서 프로토콜 (의사결정 기억)
@@ -49,7 +51,7 @@ bumang-workspace/      # ← 여기 (로컬 경로는 ~/Work/private · 독립 g
 
 **무엇을 기억하는가:** 재생성 불가한 것만 — 의사결정·이유·스택 이탈·유저 성향. 레포 파일 트리나 커밋 모멘텀은 저장하지 않는다(git으로 뽑으면 됨). 천천히 변하는 아키텍처 지도는 필요할 때 `memory/architecture/`에.
 
-> 숨은 네이티브 메모리(`~/.claude/.../memory/`)는 자동 로드되지만 작업 폴더 밖이라 유저 눈에 안 보인다. **정본은 보이는 `memory/`다.** 네이티브 쪽은 "정본은 여기 있다"고 가리키는 포인터로만 둔다.
+> 숨은 네이티브 메모리(`~/.claude-personal/projects/.../memory/` — 2026-12-07부터 개인 설정)는 자동 로드되지만 작업 폴더 밖이라 유저 눈에 안 보인다. **정본은 보이는 `memory/`다.** 네이티브 쪽은 "정본은 여기 있다"고 가리키는 포인터로만 둔다.
 
 ## 매니저 도구 (스킬 · 훅)
 
