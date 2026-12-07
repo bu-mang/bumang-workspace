@@ -13,6 +13,7 @@
 
 ## 크로스프로젝트 결정 (최신순)
 
+- [2026-12-03-sob-build-now](2026-12-03-sob-build-now.md) — **SoB를 지금 🔥로 만든다**(sql-dojo의 🔥를 넘겨받음). 코드 레포 **`sources-of-bumang`**. 동기화는 자동 주 1회 + 명시적 요청, 휴대폰의 링크·영상은 바로 · 레포는 공개 · 열림: DB 자리, 도메인
 - [2026-12-03-sob-vault-rename](2026-12-03-sob-vault-rename.md) — **bumang-consulting → sob-vault**(GitHub·로컬 폴더·세션 기록 폴더·살아 있는 문서). SoB의 맥 쪽 상류 보관소. 지난 기록 속 옛 이름은 그대로
 - [2026-12-03-sob-local-upstream](2026-12-03-sob-local-upstream.md) — **SoB 정본은 로컬 파일(상류), DB는 하류.** 기기마다 파일로 쌓고 주기적으로 DB에 적재(유저). 같은 날의 "DB 정본" 안을 뒤집음 · 기기마다 공통 형태(zod 적재 규약)로 DB에 바로 — 맥을 거치지 않음 · 따라오는 것: 항목 id, 고쳐 쓰는 문서는 한 곳에서만, DB 백업은 따로
 - [2026-12-03-sob](2026-12-03-sob.md) — **SoB(Source of Bumang)**: 삶의 맥락(목표·영감·돌아보기·일기)을 쌓는 자체 DB를 EC2에 두고 창구 넷(Claude Code·휴대폰 앱·맥 앱·블로그)으로 CRUD. 남의 앱에 쌓지 않는다 · 열림: 코드 자리, 포트폴리오 순서, 공개 여부

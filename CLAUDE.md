@@ -27,6 +27,7 @@ bumang-workspace/      # ← 여기 (로컬 경로는 ~/Work/private · 독립 g
 ├── ant-index/         # (독립 git repo) 주식 심리 지표
 ├── bumang-blog/       # (독립 git repo, 오케스트레이터) 개인 블로그
 ├── sob-vault/         # (독립 git repo, PRIVATE) SoB 맥 보관소 — 인생·커리어 상담 기록, 목표 (2026-12-03 bumang-consulting에서 이름 바꿈)
+├── sources-of-bumang/ # (독립 git repo, pnpm 모노레포) SoB — 삶의 맥락을 쌓고 엮는 내 시스템 (API·DB·MCP·앱) 🔥
 ├── sql-dojo/          # (독립 git repo) SQL 듀오링고 모바일 게임(Expo) + 생각날 때 푸는 SQL 연습 (SQLD 합격)
 └── zentarot/          # (독립 git repo, pnpm 모노레포) 타로 앱
 ```
@@ -103,6 +104,7 @@ bumang-workspace/      # ← 여기 (로컬 경로는 ~/Work/private · 독립 g
 | bumang-blog | front / backend | 4000 / 4001 |
 | zentarot | API / PostgreSQL | 30000 / 35432 |
 | sql-dojo | PostgreSQL | 5434 |
+| sources-of-bumang | API / PostgreSQL | 3400 / 5435 |
 
 새 프로젝트를 추가할 땐 위와 겹치지 않는 포트를 배정한다.
 
