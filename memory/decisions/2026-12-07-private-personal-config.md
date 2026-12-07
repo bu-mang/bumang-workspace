@@ -5,7 +5,7 @@ metadata:
   type: decision
   scope: workspace
   date: 2026-12-07
-  status: 확정 · 적용함(.envrc + direnv allow, SoB MCP를 개인 설정에 등록) · 새로 켜는 세션부터
+  status: 확정 · 적용함(.envrc + direnv allow, SoB MCP를 개인 설정에 등록) · 새로 켜는 세션부터 · 12-08 플러그인 figma · eli5, 스킬 ego-browser와 짝 훅(새 스페이스 막기) · vercel-react-best-practices(공개 스킬, 켬)를 개인 설정으로 옮김 · design-compare는 회사 예시를 빼고 루트 스킬로(유저 "둘 다 가져와줘") — 회사 플랫폼 플러그인은 안 옮김
 ---
 
 # private 폴더 전체를 개인 설정으로
@@ -24,6 +24,8 @@ metadata:
 - 개인 설정에는 처음에 거의 아무것도 없다(테마만). 회사 설정에만 있던 것:
   - 권한 모드 auto · 기본 모델 opus — **권한 모드는 유저가 직접**(`/config` 등). Claude가 대신 바꾸지 않는다.
   - 플러그인 figma · eli5, 스킬 ego-browser · vercel-react-best-practices(꺼짐). 회사 일용 플러그인 · 스킬은 옮기지 않는다.
+  - **12-08 옮김**: figma · eli5 → 개인 설정에 설치(커뮤니티 마켓 추가). ego-browser · vercel-react-best-practices → `~/.claude-personal/skills/`에 같은 원본을 가리키는 링크. ego 가드 훅 → `~/.claude-personal/hooks/`에 복사해 PreToolUse(Bash)로 등록. 시안 대조 스킬은 회사 예시 · 경로 · 회사 규칙 참조를 빼고 루트 `.claude/skills/design-compare/`로(공개 레포라 회사 흔적 점검함). figma는 새 세션에서 Figma 로그인을 한 번 해야 한다.
+  - 회사 플랫폼 플러그인은 아이디어만 참고한다 — 머지 전 적대적 검증, 자리 비운 동안 끝까지 밀기, 이동 중 원격으로 이어 쓰기 같은 것. 필요해지면 복사하지 않고 우리 것으로 새로 짠다.
   - 사용자 범위 훅 셋 — 회사 일용 둘과 ego 브라우저 가드. private 세션에는 해당 없음.
   - 루트 `.claude/`의 스킬 · 훅 · 에이전트는 프로젝트 것이라 그대로 뜬다.
 - 숨은 네이티브 메모리 · 지난 세션 기록(`/resume`)은 설정 폴더를 따라간다. 포인터 `MEMORY.md`는 `~/.claude-personal/projects/-Users-beomhwan-Work-private/memory/`에 복사해 둠. 12-07 이전 세션은 `~/.claude` 쪽에 남는다.
