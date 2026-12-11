@@ -5,7 +5,7 @@ metadata:
   type: decision
   scope: personal
   date: 2026-12-12
-  status: 확정 · 설치·시험 끝(chess.com bu-mang 래피드 20판 진단). 새 프로젝트로 만들지는 써 본 뒤 정함
+  status: 확정 · 설치·시험 끝(chess.com bu-mang 래피드 20판 진단) · 첫 드릴 세션 끝(2026-12-12, 기록과 아쉬운 점 목록은 비공개 sob-vault/chess/). 새 프로젝트로 만들지는 써 본 뒤 정함
 ---
 
 # 체스 공부 하네스는 chess-coach-mcp로 시작
