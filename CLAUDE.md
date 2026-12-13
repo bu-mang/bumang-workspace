@@ -34,6 +34,8 @@ bumang-workspace/      # ← 여기 (로컬 경로는 ~/Work/private · 독립 g
 
 **Claude 설정은 개인 것으로 돈다.** 이 폴더(와 그 아래)에서 터미널로 켠 `claude`는 `.envrc`(direnv)로 **`~/.claude-personal`(개인 설정 · 개인 계정)**을 쓴다. 회사와 같이 쓰는 `~/.claude`는 이 폴더 밖(회사 일)에서만 쓴다. 개인 기록을 읽는 SoB MCP(`sob`)는 개인 설정에만 등록돼 있다. 근거 [[2026-12-07-private-personal-config]].
 
+**워크스페이스와 SoB의 관계**(무엇을 어디에 두나): `memory/architecture/workspace-and-sob.md`.
+
 **모든 하위 프로젝트는 각자 독립 git repo다. bumang-workspace 루트도 별개의 git repo**(매니저 레이어만 추적 — CLAUDE.md·PROJECTS.md·memory/·.claude/. 하위 레포는 `.gitignore`의 화이트리스트로 제외돼 절대 섞이지 않는다). 매니저는 하위 repo를 임의로 커밋하지 않는다 — 코드 작업은 해당 repo 안에서, 사용자가 명시적으로 요청할 때만.
 
 ## 비서 프로토콜 (의사결정 기억)
