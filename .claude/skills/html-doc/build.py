@@ -6,7 +6,7 @@
 
   uv run build.py <글.md> [-o 결과.html] [--title 제목] [--toc]
 """
-import argparse, html, re, sys
+import argparse, base64, html, re, sys
 from datetime import date
 from pathlib import Path
 
@@ -62,6 +62,14 @@ def convert(text: str, toc: bool) -> tuple[str, str]:
     return body, (f'<nav class="toc" aria-label="목차">{md.toc}</nav>' if toc else "")
 
 
+def inline_svg(body: str, folder: Path) -> str:
+    """글과 같은 폴더의 svg만 안에 넣는다. 그 밖의 이미지는 그대로 막힌다(CSP)."""
+    def put(m: re.Match) -> str:
+        f = folder / m[1]
+        return f'src="data:image/svg+xml;base64,{base64.b64encode(f.read_bytes()).decode()}"' if f.is_file() and not f.is_symlink() else m[0]
+    return re.sub(r'src="([\w가-힣-]+\.svg)"', put, body)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("src", type=Path)
@@ -72,6 +80,7 @@ def main() -> None:
     found, text = split(a.src.read_text())
     title = a.title or found or a.src.stem
     body, toc = convert(text, a.toc)
+    body = inline_svg(body, a.src.parent)
     out = a.out or a.src.with_suffix(".html")
     if out.resolve() == a.src.resolve():
         sys.exit("결과가 원본과 같은 파일임")
