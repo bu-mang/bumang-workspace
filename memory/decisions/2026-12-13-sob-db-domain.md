@@ -5,7 +5,7 @@ metadata:
   type: decision
   scope: cross-project
   date: 2026-12-13
-  status: 확정 · 블로그 PostgreSQL 15 → 19는 SoB 배포 때
+  status: 확정 · 블로그 PostgreSQL 15 → 19는 2026-12-13에 끝남 · 주소는 블로그 nginx로 받는다(Tunnel 아님)
 ---
 
 # SoB — DB는 블로그와 공유, 도메인은 sob.bumang.xyz
