@@ -5,7 +5,7 @@ metadata:
   type: decision
   scope: portfolio
   date: 2026-12-03
-  status: 확정 · 코드 레포는 GitHub 공개(같은 날 유저) · DB 자리, 도메인은 열림
+  status: 확정 · 코드 레포는 GitHub 공개(같은 날 유저) · DB 자리, 도메인은 2026-12-13에 정함([[2026-12-13-sob-db-domain]])
 ---
 
 # SoB를 지금 🔥로 — sources-of-bumang

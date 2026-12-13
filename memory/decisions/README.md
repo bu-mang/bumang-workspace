@@ -13,10 +13,12 @@
 
 ## 크로스프로젝트 결정 (최신순)
 
+- [2026-12-13-vocab-html-doc-skills](2026-12-13-vocab-html-doc-skills.md) — **개인 단어장은 앱 대신 스킬 `/vocab`으로 시작**(기록은 비공개 `sob-vault/vocab/`, 원문 저장 안 함, 읽기는 사전 확인), **HTML 정리는 범용 `/html-doc` 하나**(원본은 md)
+- [2026-12-13-sob-db-domain](2026-12-13-sob-db-domain.md) — **SoB 운영 DB는 블로그 PostgreSQL을 같이 쓴다**(데이터베이스·역할만 따로), API 주소는 **`sob.bumang.xyz`**. 함정: 블로그 PG를 15 → 19로 올려야 함(태그만 바꾸면 DB가 안 뜸 — 덤프 · 복원) · DB 컨테이너 한도 100MB · 블로그 DB를 건드리면 SoB도 영향
 - [2026-12-08-design-md-skill](2026-12-08-design-md-skill.md) — **화면 디자인은 프로젝트마다 `DESIGN.md` 한 장으로.** [awesome-design-md](https://github.com/VoltAgent/awesome-design-md)(브랜드 134곳 분석, MIT)를 `~/.local/share/`에 받아 두고 루트 스킬 **`/design-md`**로 쓴다 — 후보를 견줘 고르고 우리 것으로 고쳐 쓴다. 함정: 흉내 금지(이름 · 로고 · 주 색) · 브랜드 전용 글꼴 라이선스 · 한글 글꼴은 따로 · 원본 통째 복사 금지
 - [2026-12-12-chess-coach-mcp](2026-12-12-chess-coach-mcp.md) — **체스 공부(1450→1800)는 기성 MCP `chess-coach-mcp` 0.1.1로.** Stockfish가 판정, LLM은 설명만. 개인 설정 user 범위에 등록. 함정: **`uvx --with 'mcp<2'`로 고정 안 하면 안 뜸** · 모티프 태그는 휴리스틱이라 참고만 · 직접 만들기는 써 본 뒤
 - [2026-12-07-private-personal-config](2026-12-07-private-personal-config.md) — **bumang-workspace 안에서 연 세션은 전부 개인 설정(`~/.claude-personal`)·개인 계정으로**(`.envrc` + direnv). SoB MCP를 지휘소에서도 쓰려고 · 12-08 figma · eli5 플러그인, ego-browser · vercel-react 스킬, ego 가드 훅 옮김 · 시안 대조 스킬은 회사 흔적 빼고 루트로 · MCP는 개인 설정에만 등록(회사 `~/.claude`엔 없음). 함정: 터미널에서 켤 때만 · 권한 모드 auto·모델은 개인 설정에 없음(유저가 직접) · 지난 세션 기록은 `~/.claude`에 남음
-- [2026-12-03-sob-build-now](2026-12-03-sob-build-now.md) — **SoB를 지금 🔥로 만든다**(sql-dojo의 🔥를 넘겨받음). 코드 레포 **`sources-of-bumang`**. 동기화는 자동 주 1회 + 명시적 요청, 휴대폰의 링크·영상은 바로 · 레포는 공개 · 열림: DB 자리, 도메인
+- [2026-12-03-sob-build-now](2026-12-03-sob-build-now.md) — **SoB를 지금 🔥로 만든다**(sql-dojo의 🔥를 넘겨받음). 코드 레포 **`sources-of-bumang`**. 동기화는 자동 주 1회 + 명시적 요청, 휴대폰의 링크·영상은 바로 · 레포는 공개 · DB 자리, 도메인은 [[2026-12-13-sob-db-domain]]
 - [2026-12-03-sob-vault-rename](2026-12-03-sob-vault-rename.md) — **bumang-consulting → sob-vault**(GitHub·로컬 폴더·세션 기록 폴더·살아 있는 문서). SoB의 맥 쪽 상류 보관소. 지난 기록 속 옛 이름은 그대로
 - [2026-12-03-sob-local-upstream](2026-12-03-sob-local-upstream.md) — **SoB 정본은 로컬 파일(상류), DB는 하류.** 기기마다 파일로 쌓고 주기적으로 DB에 적재(유저). 같은 날의 "DB 정본" 안을 뒤집음 · 기기마다 공통 형태(zod 적재 규약)로 DB에 바로 — 맥을 거치지 않음 · 따라오는 것: 항목 id, 고쳐 쓰는 문서는 한 곳에서만, DB 백업은 따로
 - [2026-12-03-sob](2026-12-03-sob.md) — **SoB(Source of Bumang)**: 삶의 맥락(목표·영감·돌아보기·일기)을 쌓는 자체 DB를 EC2에 두고 창구 넷(Claude Code·휴대폰 앱·맥 앱·블로그)으로 CRUD. 남의 앱에 쌓지 않는다 · 열림: 코드 자리, 포트폴리오 순서, 공개 여부
