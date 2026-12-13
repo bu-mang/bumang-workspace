@@ -9,7 +9,7 @@ today=$(date +%Y-%m-%d)
 echo "# 📋 세션 브리핑 — 오늘($today) 기준 실제 모멘텀 (git 즉석 생성)"
 echo
 
-# 하위 레포 전부 탐색 (오케스트레이터 하위 앱 레포까지)
+# 하위 레포 전부 탐색 (bumang-blog 아래의 앱 레포까지)
 while IFS= read -r gitdir; do
   dir="${gitdir%/.git}"
   name="${dir#$root/}"; [ "$dir" = "$root" ] && name="(매니저 루트)"

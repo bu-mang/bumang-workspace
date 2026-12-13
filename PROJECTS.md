@@ -39,8 +39,8 @@ _마지막 갱신: 2026-12-13_
 
 ## bumang-blog
 
-- **정본 매니저**: `bumang-blog/CLAUDE.md` (오케스트레이터), 하위 `bumang-blog-{front,backend}/CLAUDE.md`
-- **성격**: 오케스트레이터 레포 1개 + 독립 앱 레포 2개(front/backend). 각각 별도 git.
+- **정본 매니저**: `bumang-blog/CLAUDE.md` (글 원고와 기획), 하위 `bumang-blog-{front,backend}/CLAUDE.md`
+- **성격**: 글 원고 · 기획 노트 레포 1개(폴더 `bumang-blog`, 원격 `bumang-blog-docs`) + 독립 앱 레포 2개(front/backend). 각각 별도 git. 스킬 · 훅은 워크스페이스에만 둔다(12-14).
 - **스택**: NestJS 10 · PostgreSQL · **TypeORM** · Next.js 14 · React 18
 - **포트**: front 4000 / backend 4001
 - **배포**: EC2 **t4g.micro**(ap-northeast-2, 2026-10-03 small에서 하향, 탄력적 IP) + Docker + GitHub Actions, `bumang.xyz` / `api.bumang.xyz`. 앞단 Cloudflare 프록시(WAF 봇 차단, 오리진 80·443은 CF 대역만)
@@ -88,7 +88,7 @@ _마지막 갱신: 2026-12-13_
 - **스택**: pnpm 모노레포 · NestJS + Drizzle + PostgreSQL · zod 공유 규약(`packages/contract`) · MCP 서버(TS) · 다음 단계에 Expo(휴대폰) · Next(블로그 시각화).
 - **포트**: API 3400 / PostgreSQL 5435 (로컬).
 - **모멘텀**: 🔥 2026-12-03 시작 — **🔥는 하나 규칙으로 sql-dojo에서 넘겨받았다**(유저: "지금 불타게 만들자").
-- **다음 할 일**: 1단계 — ~~① 적재 규약 v1~~ **12-07 끝남**(`packages/contract`, 시험 29개 · 깔때기: 분류는 비워도 되고 맥 작업자가 채움) ② API + DB — **2-a 12-07 끝남**(DB는 C안: 장부 revisions + 지금 보기 entries, `POST /ingest`, NestJS 12 · TS 7 · PostgreSQL 19) · **2-b 12-07 끝남**(조회 · 지금 상태를 사건으로 접어 저장 · 한국어 검색 pg_trgm) · **2-c 12-07 끝남**(아이디 · 비밀번호 로그인 → 기기마다 세션, 로그인 허용 지역 스위치, 5번 틀리면 IP 밴, 감사 로그) ③ Claude Code MCP — **12-07 끝남**(도구: 저장 · 찾기 · 자세히 · 표시, 로그인은 터미널 → 키체인) ④ sob-vault 적재 도구 — **12-13 끝남**(`pnpm vault push` · MCP `sob_push`, 글 12개 들어감 · 주 1회 자동은 배포 뒤 켬) ⑤ EC2 배포 — **12-13 끝남**(`sob.bumang.xyz`, 블로그 PostgreSQL 19 공유, MCP와 주 1회 자동 보내기가 서버를 봄) · **암호화 백업은 남음** ⑥ 맥 요약 작업자(북마크 요약본). 계획 문서 `sources-of-bumang/docs/plan.html`.
+- **다음 할 일**: 1단계 — ~~① 적재 규약 v1~~ **12-07 끝남**(`packages/contract`, 시험 29개 · 깔때기: 분류는 비워도 되고 맥 작업자가 채움) ② API + DB — **2-a 12-07 끝남**(DB는 C안: 장부 revisions + 지금 보기 entries, `POST /ingest`, NestJS 12 · TS 7 · PostgreSQL 19) · **2-b 12-07 끝남**(조회 · 지금 상태를 사건으로 접어 저장 · 한국어 검색 pg_trgm) · **2-c 12-07 끝남**(아이디 · 비밀번호 로그인 → 기기마다 세션, 로그인 허용 지역 스위치, 5번 틀리면 IP 밴, 감사 로그) ③ Claude Code MCP — **12-07 끝남**(도구: 저장 · 찾기 · 자세히 · 표시, 로그인은 터미널 → 키체인) ④ sob-vault 적재 도구 — **12-13 끝남**(`pnpm vault push` · MCP `sob_push`, 글 12개 들어감 · 주 1회 자동은 배포 뒤 켬) ⑤ EC2 배포 — **12-13 끝남**(`sob.bumang.xyz`, 블로그 PostgreSQL 19 공유, MCP와 주 1회 자동 보내기가 서버를 봄 · 주 1회 암호화 백업 → S3, 첫 자동 실행 성공) ⑥ 맥 요약 작업자(북마크 요약본). 계획 문서 `sources-of-bumang/docs/plan.html`.
 - **매니저 노트**: ① 지금까지 중 가장 큰 프로젝트(API + 창구 넷). 1단계 끝을 "맥에서 쌓은 게 DB에 들어가고 Claude가 MCP로 찾는다"로 좁게 잡는다. ② 블로그와 같은 t4g.micro를 쓰면 DB·역할을 나누고 DB 포트는 열지 않는다. ③ 개인 기록을 읽는 MCP는 개인 설정 세션에만 연결한다 — 12-07부터 bumang-workspace 전체가 개인 설정으로 돈다(`.envrc`). ④ 레포에는 실제 기록을 넣지 않는다 — 시험 데이터는 지어낸 것만.
 
 ## sql-dojo

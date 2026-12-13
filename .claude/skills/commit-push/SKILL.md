@@ -28,7 +28,7 @@ bash ~/Work/private/.claude/scripts/push-personal.sh             # 실제 push
 
 ## 배포가 따라오는 레포 (2026-11-29 블로그의 `deploy-bumang` 스킬을 여기로 합침)
 - **`bumang-blog-front` → `bu-mang/bumang-blog-front`, `bumang-blog-backend` → `bu-mang/bumang-blog-backend`**: `main`에 push하면 GitHub Actions(`docker-publish.yml`, "Deploy to EC2 with Docker")가 돌아 **운영(`bumang.xyz` / `api.bumang.xyz`)에 배포된다.** 한 번에 5분 남짓 걸린다. 파일 하나(문서, SQL)만 바뀐 커밋도 배포가 돈다.
-- **`bumang-blog`(오케스트레이터) → `bu-mang/bumang-blog-ochestrator`**: CI가 없다. push가 곧 게시다. 레포 이름 철자 주의 — "ochestrator"(r 하나 빠짐).
+- **`bumang-blog`(글 원고와 기획 노트) → `bu-mang/bumang-blog-docs`**: CI가 없어 배포가 따라오지 않는다. 공개 레포라 push가 곧 게시다. (2026-12-14 `bumang-blog-ochestrator`에서 이름 바꿈)
 - 배포 결과 확인(공개 레포라 회사 계정으로도 읽힌다):
   ```bash
   gh run list -R bu-mang/bumang-blog-backend -L 1   # front도 같은 방식

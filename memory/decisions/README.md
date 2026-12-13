@@ -13,6 +13,7 @@
 
 ## 크로스프로젝트 결정 (최신순)
 
+- [2026-12-14-blog-docs-repo](2026-12-14-blog-docs-repo.md) — **블로그 오케스트레이터 레포 → `bumang-blog-docs`**, 글 원고와 기획 노트만. 스킬 · 훅은 워크스페이스에만. 함정: 레포 이름 `bumang-blog`는 프론트의 옛 이름이고 서버가 아직 쓰니 다시 쓰지 않는다
 - [2026-12-13-vocab-html-doc-skills](2026-12-13-vocab-html-doc-skills.md) — **개인 단어장은 앱 대신 스킬 `/vocab`으로 시작**(기록은 비공개 `sob-vault/vocab/`, 원문 저장 안 함, 읽기는 사전 확인), **HTML 정리는 범용 `/html-doc` 하나**(원본은 md)
 - [2026-12-13-sob-db-domain](2026-12-13-sob-db-domain.md) — **SoB 운영 DB는 블로그 PostgreSQL을 같이 쓴다**(데이터베이스·역할만 따로), API 주소는 **`sob.bumang.xyz`**. 함정: 블로그 PG를 15 → 19로 올려야 함(태그만 바꾸면 DB가 안 뜸 — 덤프 · 복원) · DB 컨테이너 한도 100MB · 블로그 DB를 건드리면 SoB도 영향
 - [2026-12-08-design-md-skill](2026-12-08-design-md-skill.md) — **화면 디자인은 프로젝트마다 `DESIGN.md` 한 장으로.** [awesome-design-md](https://github.com/VoltAgent/awesome-design-md)(브랜드 134곳 분석, MIT)를 `~/.local/share/`에 받아 두고 루트 스킬 **`/design-md`**로 쓴다 — 후보를 견줘 고르고 우리 것으로 고쳐 쓴다. 함정: 흉내 금지(이름 · 로고 · 주 색) · 브랜드 전용 글꼴 라이선스 · 한글 글꼴은 따로 · 원본 통째 복사 금지
