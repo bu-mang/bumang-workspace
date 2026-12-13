@@ -68,6 +68,8 @@ bumang-workspace/      # ← 여기 (로컬 경로는 ~/Work/private · 독립 g
 - **`/write-blog-post`** — bumang.xyz 블로그 초안. `bumang-blog/BLOG_GUIDE.md`와 `bumang-blog/blog-references/`를 먼저 읽고 `bumang-blog/drafts/<슬러그>.md`에 쓴다. "블로그 글 써줘"·"이거 글로 남기자". (2026-11-29 블로그 레포에서 옮겨 옴)
 - **`/design-md`** — 프로젝트 화면의 디자인 시스템을 `DESIGN.md` 한 장으로 잡는다. 브랜드 134곳의 분석 모음 [awesome-design-md](https://github.com/VoltAgent/awesome-design-md)(MIT, `~/.local/share/awesome-design-md/` — 레포 밖)에서 참고할 곳을 골라 **우리 것으로 고쳐 쓴다**(흉내 아님 — 이름 · 로고 · 주 색은 가져오지 않음). "디자인 시스템 잡아줘"·"OO 느낌으로". (2026-12-08)
 - **`/design-compare`** — Figma 시안을 보고 고친 화면을 카드별로 「시안 | 로컬 화면」 + 실측 표 + 못 본 것으로 한 페이지에 묶어 커밋 전에 확인한다(`build.py`로 조립, 기본은 로컬 파일로 연다). 명시 호출만. "시안이랑 비교 페이지 만들어줘". (2026-12-08 회사 일에서 쓰던 것을 일반화해 옮김)
+- **`/vocab`** — 개인 단어장(일본어 · 영어). 본 것(가사 · 자막 · 글)을 던지면 단어를 통째로 뽑아 쌓고, 퀴즈로 복습하고, HTML로 뽑는다. 읽기는 사전(Jisho)으로 확인, 기록은 비공개 `sob-vault/vocab/words.json`. "이 가사 단어 정리해줘"·"단어 퀴즈 내줘". (2026-12-13)
+- **`/html-doc`** — md 하나를 HTML 파일 한 장으로(목차 · 다크 모드 · 인쇄). 원본은 md, 스타일은 단어장과 같이 쓴다. "html로 정리해줘". (2026-12-13)
 - **PreToolUse 훅** (`guard-push.js`) — 맨 `git push`를 막고 `push-personal.sh`로 안내한다(회사 토큰·계정으로 나가 403 나는 걸 미리 차단).
 - **PostToolUse 훅** (`segment-draft.js`) — `bumang-blog/drafts/*.md`를 저장했는데 아직 긴 줄글이면 "한 줄에 한 문장"으로 다시 나누라고 알려 준다.
 - **에이전트 4개** (`.claude/agents/`, 2026-11-29) — 메인 세션이 맡기면 따로 떨어져서 처음부터 일하고 결과만 돌려준다. 많이 읽고 짧게 돌려주는 일에 쓴다.
