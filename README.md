@@ -1,6 +1,6 @@
 # bumang-workspace
 
-[![bumang-workspace에서 대화하면 개인 프로젝트는 각 GitHub 레포로, 내 삶의 맥락은 sob-vault로, 링크는 SoB 서버로 간다](memory/architecture/workspace-and-sob.svg)](memory/architecture/workspace-and-sob.md)
+[![bumang-workspace에서 대화하면 내 작업 소스코드는 프로젝트 레포들에 보관하고 참조하며, 내 삶의 맥락은 sob-vault로, 링크는 SoB 서버로 간다](memory/architecture/workspace-and-sob.svg)](memory/architecture/workspace-and-sob.md)
 
 여러 개인 사이드 프로젝트를 **한 층 위에서 관장하는 매니저 레이어**다. 개별 프로젝트의 코드가 아니라, 그 프로젝트들을 총괄하는 **AI 비서(포트폴리오 매니저)의 뇌**가 여기에 산다.
 

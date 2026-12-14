@@ -1,19 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 494" role="img" aria-label="bumang-workspace에서 대화하면 내 개인 프로젝트는 각 깃허브 원격저장소로, 내 삶의 맥락은 sob-vault로, 링크는 SoB 서버로 간다. sob-vault의 글은 매주 일요일 SoB 서버로 올라간다">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 494" role="img" aria-label="bumang-workspace에서 대화하면 내 작업 소스코드는 프로젝트 레포들에 보관하고 참조하며, 내 삶의 맥락은 sob-vault로, 링크는 SoB 서버로 간다. sob-vault의 글은 매주 일요일 SoB 서버로 올라간다">
 <style>text{fill:#eaf3f5;font:500 15px -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}.s{font-size:13.5px;font-weight:400;fill:#b4c8d0}.t{font-size:19px;font-weight:800}.l{fill:#1b3039;stroke:#d99a66;stroke-width:1.5}.p{fill:#1b3039;stroke:#ff6db5;stroke-width:2.5}.b{fill:#274350;stroke:#d99a66;stroke-width:1}.a{stroke:#eaf3f5;stroke-width:2;fill:none}.h{stroke:#ff6db5;stroke-width:2.5;fill:none}</style>
 <rect width="980" height="494" rx="18" fill="#0d1c24"/>
 <rect class="l" x="24" y="24" width="932" height="154" rx="18"/><text class="t" x="44" y="58">bumang-workspace</text><text class="s" x="234" y="58">일하는 곳 · 공개 · 여기서 대화한다</text>
 <rect class="b" x="44" y="78" width="280" height="80" rx="8"/><text x="60" y="108">스킬 · 에이전트 · 훅</text><text class="s" x="60" y="134">일하는 방법</text>
 <rect class="b" x="350" y="78" width="280" height="80" rx="8"/><text x="366" y="108">PROJECTS.md</text><text class="s" x="366" y="134">프로젝트 현황과 순서</text>
 <rect class="b" x="656" y="78" width="280" height="80" rx="8"/><text x="672" y="108">memory/</text><text class="s" x="672" y="134">여러 프로젝트에 걸친 결정</text>
-<path class="a" d="M154 178V272"/><text class="s" x="168" y="226">내 개인 프로젝트</text><text class="s" x="168" y="246">깃허브 원격저장소</text>
-<path class="a" d="M490 178V272"/><text class="s" x="504" y="236">내 삶의 맥락</text>
+<path class="a" d="M154 192V272"/><text class="s" x="168" y="226">내 작업 소스코드</text><text class="s" x="168" y="246">보관/참조</text>
+<path class="a" d="M490 192V272"/><text class="s" x="504" y="236">내 삶의 맥락</text>
 <path class="a" d="M816 192V272"/><text class="s" x="830" y="226">링크 저장</text><text class="s" x="830" y="246">찾아 오기</text>
 <rect class="l" x="24" y="286" width="260" height="184" rx="18"/><text class="t" x="44" y="320">프로젝트 레포들</text><text class="s" x="44" y="343">각자 코드와 PLANNING.md</text>
-<rect class="b" x="64" y="358" width="204" height="80" rx="8" style="fill:#1d343f"/><rect class="b" x="52" y="368" width="204" height="80" rx="8" style="fill:#223b47"/><rect class="b" x="40" y="378" width="204" height="80" rx="8"/><text x="54" y="413">sources-of-bumang(sob)</text><text class="s" x="54" y="437">SoB의 소스코드 · 공개</text>
+<rect class="b" x="64" y="354" width="204" height="84" rx="8" style="fill:#1d343f"/><text class="s" x="78" y="372">zentarot</text><rect class="b" x="52" y="379" width="204" height="72" rx="8" style="fill:#223b47"/><text class="s" x="66" y="397">bumang-blog</text><rect class="b" x="40" y="404" width="204" height="56" rx="8"/><text x="54" y="427">sources-of-bumang(sob)</text><text class="s" x="54" y="448">SoB의 소스코드 · 공개</text>
 <rect class="p" x="360" y="286" width="260" height="184" rx="18"/><text class="t" x="380" y="320">sob-vault</text><text class="s" x="482" y="320">내 맥북</text><text class="s" x="380" y="343">내 삶의 맥락을 수집해서 문서화</text>
 <rect class="b" x="376" y="374" width="228" height="84" rx="8"/><text x="390" y="399">목표 · 상담 · 커리어</text><text class="s" x="390" y="420">공부 기록, 단어장</text><text class="s" x="390" y="440">맥의 파일</text>
 <rect class="p" x="696" y="286" width="260" height="184" rx="18"/><text class="t" x="716" y="320">SoB 서버</text><text class="s" x="808" y="320">sob 런타임</text><text class="s" x="716" y="343">멀티 기기에서 동적으로 접근하기</text><text class="s" x="716" y="362">위한 서버/클라이언트 시스템</text>
 <rect class="b" x="712" y="374" width="228" height="84" rx="8"/><text x="726" y="399">글의 사본</text><text class="s" x="726" y="420">북마크 · 탐구 주제 · 요약본</text><text class="s" x="726" y="440">휴대폰 앱도 여기를 볼 예정</text>
 <path class="h" d="M620 406H684"/><text class="s" x="657" y="374" text-anchor="middle">일요일</text><text class="s" x="657" y="393" text-anchor="middle">21시</text>
-<path fill="#eaf3f5" d="M148 271H160L154 283zM484 271H496L490 283zM810 271H822L816 283zM810 193H822L816 181z"/><path fill="#ff6db5" d="M682 400V412L694 406z"/>
+<path fill="#eaf3f5" d="M484 193H496L490 181zM148 193H160L154 181zM148 271H160L154 283zM484 271H496L490 283zM810 271H822L816 283zM810 193H822L816 181z"/><path fill="#ff6db5" d="M682 400V412L694 406z"/>
 </svg>
