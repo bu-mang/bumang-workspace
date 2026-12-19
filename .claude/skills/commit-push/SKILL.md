@@ -14,6 +14,8 @@ description: 하위 레포들의 커밋 안 된 변경을 커밋하고 전부 �
 - 커밋할 게 없는 레포는 건너뛴다 — 이미 커밋됐지만 origin보다 앞선 커밋이 있으면 그건 그대로 push 대상이다.
 
 ### 2. 푸시
+
+대상별로 `../preflight/SKILL.md` 지침을 적용한다. 다른 작업이 섞였거나 대상이 불명확하면 해당 레포를 일괄 처리에서 제외한다. 제외 대상이 있으면 전체 push 래퍼를 실행하지 말고 dry-run에서 범위가 확인된 대상만 진행한다.
 인증을 처리하는 래퍼로 push한다(회사 토큰 403 회피). 먼저 dry-run으로 확인 후 실제 push:
 ```bash
 bash ~/Work/private/.claude/scripts/push-personal.sh --dry-run   # 무엇이 나갈지

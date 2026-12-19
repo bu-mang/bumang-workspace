@@ -9,6 +9,8 @@ description: 지정한 하위 레포 하나만 원격에 push한다. "zentarot p
 
 ## 실행
 
+대상별로 `../preflight/SKILL.md` 지침을 적용한다. 다른 작업이 섞였거나 대상이 불명확하면 해당 레포를 일괄 처리에서 제외한다. 제외 대상이 있으면 전체 push 래퍼를 실행하지 말고 dry-run에서 범위가 확인된 대상만 진행한다.
+
 1. 사용자가 말한 레포명을 인자(부분일치)로 dry-run:
    ```bash
    bash ~/Work/private/.claude/scripts/push-personal.sh --dry-run <레포명>

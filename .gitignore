@@ -19,3 +19,12 @@
 
 # 4) OS/잡파일 (중첩 위치까지)
 .DS_Store
+
+# 공유 스킬 링크만 추적한다. 세션 인계 자료는 로컬에 둔다.
+!/.agents/
+/.agents/*
+!/.agents/skills/
+/.handoffs/
+!/.codex/
+/.codex/*
+!/.codex/hooks.json
