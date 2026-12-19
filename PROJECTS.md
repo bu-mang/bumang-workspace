@@ -1,11 +1,11 @@
 # 프로젝트 인덱스
 
 매니저가 참조하는 포트폴리오 스냅샷. 새 프로젝트 추가·상태 변경 시 이 파일을 갱신한다.
-_마지막 갱신: 2026-12-13_
+_마지막 갱신: 2026-12-20_
 
 | 프로젝트 | 한 줄 | 모멘텀 | 단계 |
 |---|---|---|---|
-| [sources-of-bumang](#sources-of-bumang) | SoB — 삶의 맥락(목표·영감·마음·생활·커리어)을 쌓고 엮는 내 시스템 (API·DB·MCP·앱) | 🔥 (12-03 시작) | 1단계: 적재 규약 · API · DB · MCP |
+| [sources-of-bumang](#sources-of-bumang) | SoB — 삶의 맥락(목표·영감·마음·생활·커리어)을 쌓고 엮는 내 시스템 (API·DB·MCP·앱) | 🔥 (12-03 시작) | 1단계 완료 · 다음은 Expo 휴대폰 앱 |
 | [bumang-blog](#bumang-blog) | 개인 블로그 + 포트폴리오 (bumang.xyz) | 🔥 성능·인증·인프라 정리 (10-02~03, t4g.micro 전환) | 운영 중 · 콘텐츠/UI 개선 |
 | [ant-index](#ant-index) | 주식 커뮤니티 심리 지표 | 🌱 멈춤 (제품은 07-06 트리맵이 마지막) | MVP 완료 · 시각화 피벗 |
 | [zentarot](#zentarot) | 모바일 타로 앱 (애니메이션 중심) | 💤 휴면 (5주, 06-22) | 렌더링 PoC |
@@ -82,13 +82,14 @@ _마지막 갱신: 2026-12-13_
 
 ## sources-of-bumang
 
-- **정본 매니저**: `sources-of-bumang/CLAUDE.md`, 기획 `sources-of-bumang/PLANNING.md`. GitHub **공개**(12-03 유저) — 원격 `bu-mang/sources-of-bumang`은 첫 푸시 때 만든다. 실제 기록은 레포에 넣지 않는다.
+- **정본 매니저**: `sources-of-bumang/CLAUDE.md`, 기획 `sources-of-bumang/PLANNING.md`. GitHub **공개**(12-03 유저) — 원격 `bu-mang/sources-of-bumang`을 사용한다. 실제 기록은 레포에 넣지 않는다.
 - **성격**: **SoB(Sources of Bumang)** — 삶의 맥락을 쌓고 엮는 내 시스템. **북마크 앱이면서 내 맥락 앱**(URL + 메타데이터를 저장하고, 맥 작업자가 요약본을 붙인다). **로컬 파일이 상류, DB는 하류**: 기기마다 공통 형태(zod 적재 규약)로 EC2의 DB에 적재한다. 창구는 Claude Code(MCP) · 휴대폰 앱 · 맥 앱 · 블로그. 맥 쪽 상류는 `sob-vault/`. [[2026-12-03-sob]] [[2026-12-03-sob-local-upstream]] [[2026-12-03-sob-build-now]]
 - **동기화**: 자동은 **주 1회**, 그 밖에는 보내라고 할 때. 휴대폰에서 저장하는 링크·영상은 **바로** 올린다.
 - **스택**: pnpm 모노레포 · NestJS + Drizzle + PostgreSQL · zod 공유 규약(`packages/contract`) · MCP 서버(TS) · 다음 단계에 Expo(휴대폰) · Next(블로그 시각화).
 - **포트**: API 3400 / PostgreSQL 5435 (로컬).
 - **모멘텀**: 🔥 2026-12-03 시작 — **🔥는 하나 규칙으로 sql-dojo에서 넘겨받았다**(유저: "지금 불타게 만들자").
-- **다음 할 일**: 1단계 — ~~① 적재 규약 v1~~ **12-07 끝남**(`packages/contract`, 시험 29개 · 깔때기: 분류는 비워도 되고 맥 작업자가 채움) ② API + DB — **2-a 12-07 끝남**(DB는 C안: 장부 revisions + 지금 보기 entries, `POST /ingest`, NestJS 12 · TS 7 · PostgreSQL 19) · **2-b 12-07 끝남**(조회 · 지금 상태를 사건으로 접어 저장 · 한국어 검색 pg_trgm) · **2-c 12-07 끝남**(아이디 · 비밀번호 로그인 → 기기마다 세션, 로그인 허용 지역 스위치, 5번 틀리면 IP 밴, 감사 로그) ③ Claude Code MCP — **12-07 끝남**(도구: 저장 · 찾기 · 자세히 · 표시, 로그인은 터미널 → 키체인) ④ sob-vault 적재 도구 — **12-13 끝남**(`pnpm vault push` · MCP `sob_push`, 글 12개 들어감 · 주 1회 자동은 배포 뒤 켬) ⑤ EC2 배포 — **12-13 끝남**(`sob.bumang.xyz`, 블로그 PostgreSQL 19 공유, MCP와 주 1회 자동 보내기가 서버를 봄 · 주 1회 암호화 백업 → S3, 첫 자동 실행 성공) ⑥ 맥 요약 작업자(북마크 요약본). 계획 문서 `sources-of-bumang/docs/plan.html`.
+- **1단계 완료(12-20)** — 적재 규약 · API · DB · MCP · 보관소 동기화 · EC2 배포와 백업 · 맥 요약 및 분류 작업자. Claude 인증 만료나 한도 소진 시 Codex로 전환한다. 영상 자막과 웹 본문 요약을 검증하고 3시간 주기로 등록했다.
+- **다음 할 일** — 2단계 휴대폰 앱(Expo). 기존 서버 API에 연결해 공유 시트 저장 · 일기 · 안 본 목록을 만든다. 정본은 `sources-of-bumang/PLANNING.md`.
 - **매니저 노트**: ① 지금까지 중 가장 큰 프로젝트(API + 창구 넷). 1단계 끝을 "맥에서 쌓은 게 DB에 들어가고 Claude가 MCP로 찾는다"로 좁게 잡는다. ② 블로그와 같은 t4g.micro를 쓰면 DB·역할을 나누고 DB 포트는 열지 않는다. ③ 개인 기록을 읽는 MCP는 개인 설정 세션에만 연결한다 — 12-07부터 bumang-workspace 전체가 개인 설정으로 돈다(`.envrc`). ④ 레포에는 실제 기록을 넣지 않는다 — 시험 데이터는 지어낸 것만.
 
 ## sql-dojo
