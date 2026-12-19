@@ -13,6 +13,8 @@
 
 ## 크로스프로젝트 결정 (최신순)
 
+- [2026-12-20-team-specialties](2026-12-20-team-specialties.md) — 모바일·AI·게임 기획을 신설하고 다빈치·미사토·로렌스의 담당 범위를 확장.
+- [2026-12-20-homura](2026-12-20-homura.md) — 호무라의 회고·장기 목표 정합성 역할과 두 전용 스킬.
 - [2026-12-20-local-workflow](2026-12-20-local-workflow.md) — 로컬 검증과 자동 인계 훅.
 - [2026-12-20-shared-skills](2026-12-20-shared-skills.md) — 공용 스킬 10개와 로컬 인계 방식.
 - [2026-12-20-agent-permissions](2026-12-20-agent-permissions.md) — 작업 범위별 편집과 로컬 검사 권한 배분.

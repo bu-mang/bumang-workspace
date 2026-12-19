@@ -19,10 +19,10 @@ bumang-workspace/
 └── .claude/
     ├── settings.json      # 훅 등록
     ├── session-brief.sh   # 세션 시작 시 오늘자 활동 브리핑 생성
-    ├── agents/        # 따로 떨어져서 일하는 에이전트 14명
+    ├── agents/        # 따로 떨어져서 일하는 에이전트 18명
     ├── hooks/         # 작업 인계와 검증 · push 계정 확인 · 초안 분절
     ├── scripts/       # pull/push 유틸
-    └── skills/        # 스킬 20개 (아래 표)
+    └── skills/        # 스킬 22개 (아래 표)
 ```
 
 ## "비서"가 하는 일
@@ -61,8 +61,10 @@ Claude Code로 이 루트에서 세션을 열면, 개별 구현자가 아니라 
 | `/knowledge-gap` | 설명·결정·회귀 테스트 공백 진단 |
 | `/quality` | 변경 범위에 맞는 로컬 테스트 실행과 판정 |
 | `/summon` | 개인 에이전트 한 명 선택 |
+| [`/retrospective`](.claude/skills/retrospective/SKILL.md) | 당시 결정 근거와 결과를 대조하고 다음 선택의 기준 도출 |
+| [`/alignment`](.claude/skills/alignment/SKILL.md) | 개인 목표와 활동을 대조해 계속·축소·보류할 일 제안 |
 
-위 handoff부터 summon까지 10개는 Claude에서 `/이름`, Codex에서 `$이름`으로 요청한다. 원본은 `.claude/skills/`, Codex 진입점은 `.agents/skills/`의 상대 링크다. 작업 인계는 Git에서 제외되는 `.handoffs/`에 저장한다. 예를 들어 `/handoff SoB 작업 남겨줘` 다음 세션에 `$handoff SoB 이어서 진행해줘`로 재개한다. 구현 마무리에는 quality 지침을 적용한다. 파일 저장마다 테스트를 실행하는 훅은 없다.
+위 handoff부터 alignment까지 12개는 Claude에서 `/이름`, Codex에서 `$이름`으로 요청한다. 원본은 `.claude/skills/`, Codex 진입점은 `.agents/skills/`의 상대 링크다. 작업 인계는 Git에서 제외되는 `.handoffs/`에 저장한다. 예를 들어 `/handoff SoB 작업 남겨줘` 다음 세션에 `$handoff SoB 이어서 진행해줘`로 재개한다. 구현 마무리에는 quality 지침을 적용한다. 파일 저장마다 테스트를 실행하는 훅은 없다.
 
 ## 로컬 작업 흐름
 
@@ -80,7 +82,7 @@ bumang-workspace 루트에서 세션을 시작한다. Claude의 `.claude/setting
 
 실패나 생략은 별도 표시한다. 이 흐름은 CI 통과를 강제하지 않는다. `BUMANG_VERIFY=off`는 종료 전 재확인만 끈다. 등록과 상태 전이는 `node --test .claude/hooks/tests/workflow.test.cjs`로 확인한다.
 
-## 에이전트 14명
+## 에이전트 18명
 
 제품 전략은 미사토, 상세 기획은 루루슈, 제품 조사는 로렌스가 맡는다. 루리는 인프라 담당이다. 검토만 요청하면 파일을 바꾸지 않는다. 구현을 맡기면 역할별 작업 범위에서 직접 수정하고 검증한다. 메인 세션은 변경을 통합하고 커밋·푸시·배포를 담당한다. 도구 목록과 별도로 파일·명령 범위는 작업 지침으로 관리한다.
 
@@ -88,13 +90,17 @@ bumang-workspace 루트에서 세션을 시작한다. Claude의 `.claude/setting
 
 | 에이전트 | 담당 | 작업 범위 |
 |---|---|---|
-| [미사토](.claude/agents/misato.md) (`misato`) | 제품 전략·PM | 제품 가설, 우선순위, 로드맵, 실험 계획 문서 |
+| [호무라](.claude/agents/homura.md) (`homura`) | 개인 의사결정·장기 전략 | 지정 자료로 회고와 목표 정합성 분석 · 읽기 전용 |
+| [에드](.claude/agents/ed.md) (`ed`) | 모바일 엔지니어 | 지정 모바일 앱의 코드, 앱 설정, 네이티브 연동, 관련 테스트와 로컬 검사 |
+| [아로나](.claude/agents/arona.md) (`arona`) | AI 엔지니어 | 지정된 모델 어댑터, 프롬프트, 검색·평가 코드, 비식별 평가 표본과 로컬 테스트 |
+| [모모이](.claude/agents/momoi.md) (`momoi`) | 게임 기획자 | 지정된 게임 기획 문서, 규칙표, 밸런스 수치 제안, 플레이테스트 시나리오 |
+| [미사토](.claude/agents/misato.md) (`misato`) | 제품 전략·PM·그로스 | 제품 가설, 우선순위, 로드맵, 유입·리텐션·가격 실험 계획 |
 | [루루슈](.claude/agents/lelouch.md) (`lelouch`) | 서비스 기획 | 요구사항, 사용자 흐름, 정책표, 인수 조건 문서 |
-| [로렌스](.claude/agents/lawrence.md) (`lawrence`) | 제품 조사 | 지정 프로젝트 research/의 새 조사 보고서 한 건 |
+| [로렌스](.claude/agents/lawrence.md) (`lawrence`) | 시장·사업성·재무 | 공개 조사는 research/에 작성, 개인 재무는 제공된 집계만 대화로 분석 |
 | [튜링](.claude/agents/turing.md) (`turing`) | 아키텍처 | 아키텍처 문서, ADR 초안, 의존성 도식과 전환 계획 |
-| [다빈치](.claude/agents/davinci.md) (`davinci`) | UI·UX 디자인 | 설계 문서, 디자인 토큰 제안, 독립 HTML·CSS·SVG 시안 |
+| [다빈치](.claude/agents/davinci.md) (`davinci`) | 디자인·크리에이티브 디렉션 | 브랜드·아트·모션 지침, 설계 문서, 디자인 토큰 제안, 독립 HTML·CSS·SVG 시안 |
 | [나가토](.claude/agents/nagato.md) (`nagato`) | 백엔드 | 담당 서버 코드, API 계약, DB 스키마와 신규 마이그레이션, 관련 테스트 · 로컬 검사 |
-| [하루히](.claude/agents/haruhi.md) (`haruhi`) | 프론트엔드 | 담당 화면, 컴포넌트, 상태 관리, 스타일과 관련 테스트 · 로컬 검사 |
+| [하루히](.claude/agents/haruhi.md) (`haruhi`) | 웹 프론트엔드·기술 SEO | 담당 화면, 컴포넌트, 상태 관리, 스타일과 관련 테스트 · 로컬 검사 |
 | [인](.claude/agents/yin.md) (`yin`) | QA | 테스트 코드, 합성 픽스처, 재현 사례와 검증 보고서 · 로컬 검사 |
 | [루리](.claude/agents/ruri.md) (`ruri`) | 인프라·운영 | 로컬 개발 환경 설정, 컨테이너 정의, CI 구성 초안, 운영 절차서 · 로컬 검사 |
 | [리츠코](.claude/agents/ritsuko.md) (`ritsuko`) | 보안·개인정보 | 지정한 정책, 코드, 비식별 자료의 읽기와 방어 검토 의견 반환 |
@@ -102,6 +108,14 @@ bumang-workspace 루트에서 세션을 시작한다. Claude의 `.claude/setting
 | [파츄리](.claude/agents/patchouli.md) (`patchouli`) | 문서 정합성 | 지정 문서·설정·Git 이력 대조와 지적 목록 반환 |
 | [헤밍웨이](.claude/agents/hemingway.md) (`hemingway`) | 블로그 집필 | bumang-blog/drafts/의 새 초안 한 편과 그 초안 편집 |
 | [잔](.claude/agents/jeanne.md) (`jeanne`) | 커리어 조사 | 비공개 sob-vault/career/에 새 조사 한 건 |
+
+### 호무라에게 맡기는 예시
+
+- “호무라, 지난 분기에 기능을 줄인 결정이 실제로 도움이 됐어?” → retrospective
+- “호무라, 지금 내 장기 목표에 비춰 주말에 무엇을 줄이면 좋을까?” → alignment
+- “호무라, 지난 프로젝트들을 돌아보고 다음 달 집중할 일을 골라줘.” → 회고 후 현재 목표와 대조
+
+제품의 우선순위는 미사토가 검토한다. 호무라는 개인의 시간과 목표를 기준으로 여러 프로젝트를 함께 본다. 분석은 요청할 때 수행하며 개인 회고를 공개 저장소에 자동 기록하지 않는다.
 
 ## 관장 중인 프로젝트
 
