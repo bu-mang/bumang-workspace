@@ -1,0 +1,65 @@
+const test=require('node:test')
+const assert=require('node:assert/strict')
+const fs=require('node:fs')
+const path=require('node:path')
+const {execFileSync}=require('node:child_process')
+const source=path.resolve(__dirname,'../workflow.cjs')
+test('Claude and Codex share lifecycle events',()=>{
+  const load=f=>JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../..',f))).hooks
+  const claude=load('.claude/settings.json')
+  const codex=load('.codex/hooks.json')
+  for(const event of ['SessionStart','PostToolUse','PreCompact','Stop','SessionEnd']) {
+    assert.deepEqual(claude[event].at(-1),codex[event][0])
+    assert.match(codex[event][0].hooks[0].command,/workflow\.cjs$/)
+  }
+})
+test('session lifecycle in standalone and nested Git repos',t=>{
+  const base=fs.realpathSync(fs.mkdtempSync(path.join(require('node:os').tmpdir(),'workflow-')))
+  t.after(()=>fs.rmSync(base,{recursive:true,force:true}))
+  const script=path.join(base,'.claude/hooks/workflow.cjs')
+  fs.mkdirSync(path.dirname(script),{recursive:true})
+  fs.copyFileSync(source,script)
+  const write=(f,v)=>fs.writeFileSync(path.join(base,f),v)
+  const repo=path.join(base,'app')
+  fs.mkdirSync(repo)
+  write('.gitignore','/app/\n/.handoffs/\n/sob-vault/\n')
+  write('app/main.ts','original')
+  for(const cwd of [base,repo]) {
+    const git=(...args)=>execFileSync('git',['-c','core.hooksPath=/dev/null','-c','commit.gpgsign=false','-c','user.name=Test','-c','user.email=test@example.org',...args],{cwd})
+    git('init','-q');git('add','.');git('commit','-qm','initial')
+  }
+  write('app/main.ts','existing')
+  const run=(data,...args)=>{
+    const raw=execFileSync(process.execPath,[script,...args],{cwd:base,input:JSON.stringify(data),encoding:'utf8',env:{...process.env,BUMANG_VERIFY:'on'}})
+    return raw?JSON.parse(raw):null
+  }
+  const event=(hook_event_name,extra={})=>run({hook_event_name,session_id:'one',cwd:base,...extra})
+  const start=()=>event('SessionStart').hookSpecificOutput.additionalContext
+  const key=start().match(/[0-9a-f]{20}/)[0]
+  write('notes.md','note')
+  assert.equal(event('Stop'),null)
+  write('app/main.ts','changed')
+  assert.equal(event('Stop').decision,'block')
+  assert.equal(event('Stop'),null)
+  assert.deepEqual(run({},'status',key).pending,['app/main.ts'])
+  run({},'mark',key,'pass','app/main.ts')
+  assert.equal(event('Stop'),null)
+  write('app/main.ts','changed again')
+  assert.equal(event('Stop',{stop_hook_active:true}),null)
+  assert.equal(event('Stop').decision,'block')
+  run({},'mark',key,'fail','app/main.ts')
+  write('new file.py','secret marker')
+  event('PostToolUse',{tool_input:{file_path:'new file.py'}})
+  event('PostToolUse',{tool_input:{patch:'*** Update File: ../outside.ts\n*** Update File: sob-vault/private.ts'}})
+  assert.deepEqual(run({},'status',key).pending,['new file.py'])
+  run({},'mark',key,'skip','new file.py')
+  event('PreCompact')
+  event('SessionEnd')
+  const dir=path.join(base,'.handoffs/_auto')
+  const body=fs.readFileSync(path.join(dir,key+'.md'),'utf8')
+  assert.match(body,/fail · "app\/main.ts"/)
+  assert.match(body,/skip · "new file.py"/)
+  assert.doesNotMatch(body,/secret marker|private.ts|outside.ts/)
+  assert.match(start(),/_auto/)
+  assert.equal(event('Stop'),null)
+})

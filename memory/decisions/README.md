@@ -13,6 +13,13 @@
 
 ## 크로스프로젝트 결정 (최신순)
 
+- [2026-12-20-local-workflow](2026-12-20-local-workflow.md) — 로컬 검증과 자동 인계 훅.
+- [2026-12-20-shared-skills](2026-12-20-shared-skills.md) — 공용 스킬 10개와 로컬 인계 방식.
+- [2026-12-20-agent-permissions](2026-12-20-agent-permissions.md) — 작업 범위별 편집과 로컬 검사 권한 배분.
+- [2026-12-20-agent-roster](2026-12-20-agent-roster.md) — **현행 14명**. 제품 조사 로렌스, 제품 전략 미사토, 서비스 기획 루루슈, 인프라 루리. [전체 역할표](../../README.md#에이전트-14명)
+- [2026-12-20-agent-standards](2026-12-20-agent-standards.md) — 기존 에이전트 4명의 업무 판단·완료 검사·피드백·성과 평가 기준을 정의했다.
+- [2026-12-20-ruri](2026-12-20-ruri.md) — 대체됨. 당시 제품 조사원 이름 변경 이력은 보존하며 현행 배정은 위 역할표를 따른다.
+
 - [2026-12-14-blog-docs-repo](2026-12-14-blog-docs-repo.md) — **블로그 오케스트레이터 레포 → `bumang-blog-docs`**, 글 원고와 기획 노트만. 스킬 · 훅은 워크스페이스에만. 함정: 레포 이름 `bumang-blog`는 프론트의 옛 이름이고 서버가 아직 쓰니 다시 쓰지 않는다
 - [2026-12-13-vocab-html-doc-skills](2026-12-13-vocab-html-doc-skills.md) — **개인 단어장은 앱 대신 스킬 `/vocab`으로 시작**(기록은 비공개 `sob-vault/vocab/`, 원문 저장 안 함, 읽기는 사전 확인), **HTML 정리는 범용 `/html-doc` 하나**(원본은 md)
 - [2026-12-13-sob-db-domain](2026-12-13-sob-db-domain.md) — **SoB 운영 DB는 블로그 PostgreSQL을 같이 쓴다**(데이터베이스·역할만 따로), API 주소는 **`sob.bumang.xyz`**. 함정: 블로그 PG를 15 → 19로 올려야 함(태그만 바꾸면 DB가 안 뜸 — 덤프 · 복원) · DB 컨테이너 한도 100MB · 블로그 DB를 건드리면 SoB도 영향
@@ -25,7 +32,7 @@
 - [2026-12-03-sob](2026-12-03-sob.md) — **SoB(Source of Bumang)**: 삶의 맥락(목표·영감·돌아보기·일기)을 쌓는 자체 DB를 EC2에 두고 창구 넷(Claude Code·휴대폰 앱·맥 앱·블로그)으로 CRUD. 남의 앱에 쌓지 않는다 · 열림: 코드 자리, 포트폴리오 순서, 공개 여부
 - [2026-12-01-pccp-cpp](2026-12-01-pccp-cpp.md) — **PCCP는 C++로 본다**(2026-12-01 유저: "C++로 할거야"). 2027년 상반기, 목표 Lv.3+(권장 Lv.4). C → C++ 커리큘럼과 한 줄로 간다 · 함정: 커리큘럼에 문제 풀이 단계가 아직 없다
 - [2026-11-30-zentarot-server-spring](2026-11-30-zentarot-server-spring.md) — **zentarot 서버는 Kotlin + Spring Boot로, 2027년 하반기**(sql-dojo는 2027년 상반기). 11-29 "일단 Node"를 뒤집음 · **스택 시그니처 이탈**(의도됨). 함정: zod 공유 스키마를 서버가 못 씀(OpenAPI로) · 모노레포에 Gradle · allopen·noarg · JVM 메모리(t4g.micro 빠듯)
-- [2026-11-29-personal-agents](2026-11-29-personal-agents.md) — **루트에 개인 에이전트 4개**: **미사토** `misato`(제품 조사 → `<프로젝트>/research/`) · **파츄리** `patchouli`(문서 관리 — 어긋남 목록, 읽기만) · **헤밍웨이** `hemingway`(`write-blog-post` 규칙으로 블로그 초안) · **잔** `jeanne`(커리어·이직 조사 → **비공개 `bumang-consulting/career/`에만**). 넷 다 커밋·결정 기록 안 함. **이름을 안 불러도 맡기는 기준은 루트 `CLAUDE.md`에**(Claude Code 기본 지시는 "부를 때만"). 함정: 정의 파일은 공개 레포 · consulting의 개인 설정 분리를 거치지 않음 · 새 세션에서 뜰 수 있음
+- [2026-11-29-personal-agents](2026-11-29-personal-agents.md) — **최초 등록 당시 4명**(이름은 현행 역할표 참고): **미사토** `misato`(제품 조사 → `<프로젝트>/research/`) · **파츄리** `patchouli`(문서 관리 — 어긋남 목록, 읽기만) · **헤밍웨이** `hemingway`(`write-blog-post` 규칙으로 블로그 초안) · **잔** `jeanne`(커리어·이직 조사 → **비공개 `bumang-consulting/career/`에만**). 넷 다 커밋·결정 기록 안 함. **이름을 안 불러도 맡기는 기준은 루트 `CLAUDE.md`에**(Claude Code 기본 지시는 "부를 때만"). 함정: 정의 파일은 공개 레포 · consulting의 개인 설정 분리를 거치지 않음 · 새 세션에서 뜰 수 있음
 - [2026-11-29-personal-tools-at-root](2026-11-29-personal-tools-at-root.md) — **개인 스킬·훅·에이전트는 전부 루트 `.claude/`에.** 블로그의 `write-blog-post`·`segment-draft`(대상을 `bumang-blog/drafts/`로 좁힘)·push 가드(`guard-push.js`로 넓힘)를 루트로 올림 · **`deploy-bumang`은 없애고 "프론트·백엔드 push = 운영 배포"를 `commit-push`·`push-repo`에 합침** · `ant-index`의 `frontend.md`는 머리말 없는 사양서라 `docs/`로. 이유: 스킬·훅은 세션을 연 폴더 기준이라 지휘소에서 안 보였다. **헌법([[2026-07-06-thin-lens-boundary]]) 1·2항을 뒤집음.** 함정: **루트 레포는 공개** · `bumang-blog/` 안에서 연 세션엔 안 보임 · 백엔드는 파일 하나짜리 커밋도 배포가 돈다
 - [2026-11-29-portfolio-next-aloha](2026-11-29-portfolio-next-aloha.md) — **zentarot 다음은 aloha.** 순서: **sql-dojo → zentarot → aloha → 포토카드**(포토카드 4번째는 Claude가 읽은 것). aloha는 두 프로젝트 동안 쉰다. 함정(확인 전): 세계의 정본은 aloha인데 세계를 키우는 건 sql-dojo — 바뀐 설정을 aloha에도 적을 것 · 쉬는 동안 Godot·godot-sqlite 버전 · SQL 없는 핵심 루프 미정 · 판매 방식 흔들림 · 키보드 테스트 파일 정리 남음 · "끝"의 기준 없음
 - [2026-11-29-portfolio-next-photocard](2026-11-29-portfolio-next-photocard.md) — **zentarot 다음은 '포토카드' 만들기 앱.** 순서: **sql-dojo → zentarot → 포토카드** → **같은 날 aloha가 zentarot 다음에 들어와 4번째로 밀림.** 아직 폴더 없음. 넘어갈 자산: zentarot의 카드 렌더링(Skia, 뒤집기·기울이기 → 홀로그램 효과), sql-dojo의 위젯·결제·다국어. 함정(확인 전): 서버 여부가 모양을 가름 · 나누기를 넣으면 사용자 생성 콘텐츠 규칙·초상권 · 인쇄 크기 · ~~aloha가 순서에 없음~~(같은 날 정함)

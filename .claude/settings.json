@@ -15,6 +15,15 @@
             "statusMessage": "포트폴리오 모멘텀 로딩 중..."
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node /Users/beomhwan/Work/private/.claude/hooks/workflow.cjs",
+            "timeout": 15
+          }
+        ]
       }
     ],
     "PreToolUse": [
@@ -37,6 +46,49 @@
             "type": "command",
             "command": "node /Users/beomhwan/Work/private/.claude/hooks/segment-draft.js",
             "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node /Users/beomhwan/Work/private/.claude/hooks/workflow.cjs",
+            "timeout": 15
+          }
+        ],
+        "matcher": "^(Write|Edit|MultiEdit|apply_patch|ApplyPatch)$"
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node /Users/beomhwan/Work/private/.claude/hooks/workflow.cjs",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node /Users/beomhwan/Work/private/.claude/hooks/workflow.cjs",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node /Users/beomhwan/Work/private/.claude/hooks/workflow.cjs",
+            "timeout": 15
           }
         ]
       }

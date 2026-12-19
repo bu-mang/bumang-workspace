@@ -1,0 +1,60 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node /Users/beomhwan/Work/private/.claude/hooks/workflow.cjs",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node /Users/beomhwan/Work/private/.claude/hooks/workflow.cjs",
+            "timeout": 15
+          }
+        ],
+        "matcher": "^(Write|Edit|MultiEdit|apply_patch|ApplyPatch)$"
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node /Users/beomhwan/Work/private/.claude/hooks/workflow.cjs",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node /Users/beomhwan/Work/private/.claude/hooks/workflow.cjs",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node /Users/beomhwan/Work/private/.claude/hooks/workflow.cjs",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

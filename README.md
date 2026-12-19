@@ -19,10 +19,10 @@ bumang-workspace/
 └── .claude/
     ├── settings.json      # 훅 등록
     ├── session-brief.sh   # 세션 시작 시 오늘자 활동 브리핑 생성
-    ├── agents/        # 따로 떨어져서 일하는 에이전트 4개
-    ├── hooks/         # 잘못된 계정의 push 막기 · 블로그 초안 문장 나누기
+    ├── agents/        # 따로 떨어져서 일하는 에이전트 14명
+    ├── hooks/         # 작업 인계와 검증 · push 계정 확인 · 초안 분절
     ├── scripts/       # pull/push 유틸
-    └── skills/        # 스킬 10개 (아래 표)
+    └── skills/        # 스킬 20개 (아래 표)
 ```
 
 ## "비서"가 하는 일
@@ -51,17 +51,57 @@ Claude Code로 이 루트에서 세션을 열면, 개별 구현자가 아니라 
 | `/design-compare` | Figma 시안과 실제 화면을 나란히 놓고 비교하는 페이지 |
 | `/vocab` | 일본어 · 영어 단어장 — 쌓기 · 퀴즈 · HTML로 뽑기 |
 | `/sql-daily` | 생각날 때 푸는 SQL 문제 |
+| `/handoff` | 작업 인계 기록 저장 또는 최신 기록에서 재개 |
+| `/impact` | 계약·데이터·호출자 변경 영향 추적 |
+| `/crosscheck` | 반례와 실제 근거로 교차 검토 |
+| `/crew-play` | 여러 역할의 파일 분담과 통합 검증 |
+| `/roundtable` | 대안과 반론을 비교해 결정 지원 |
+| `/preflight` | 커밋·푸시 전 읽기 전용 Git 점검 |
+| `/roadmap` | 프로젝트 계획과 구현·검증·배포 대조 |
+| `/knowledge-gap` | 설명·결정·회귀 테스트 공백 진단 |
+| `/quality` | 변경 범위에 맞는 로컬 테스트 실행과 판정 |
+| `/summon` | 개인 에이전트 한 명 선택 |
 
-## 에이전트
+위 handoff부터 summon까지 10개는 Claude에서 `/이름`, Codex에서 `$이름`으로 요청한다. 원본은 `.claude/skills/`, Codex 진입점은 `.agents/skills/`의 상대 링크다. 작업 인계는 Git에서 제외되는 `.handoffs/`에 저장한다. 예를 들어 `/handoff SoB 작업 남겨줘` 다음 세션에 `$handoff SoB 이어서 진행해줘`로 재개한다. 구현 마무리에는 quality 지침을 적용한다. 파일 저장마다 테스트를 실행하는 훅은 없다.
 
-많이 읽고 짧게 돌려주는 일을 맡는다. 메인 세션과 따로 일하고 결과만 돌려준다.
+## 로컬 작업 흐름
 
-| 에이전트 | 하는 일 |
+bumang-workspace 루트에서 세션을 시작한다. Claude의 `.claude/settings.json`과 Codex의 `.codex/hooks.json`이 `.claude/hooks/workflow.cjs`를 공유한다. Codex에서는 `/hooks`에서 새 명령을 검토하고 신뢰해야 실행된다. 다른 위치로 옮기면 두 등록 파일의 경로를 함께 갱신한다.
+
+| 시점 | 동작 |
 |---|---|
-| 미사토 (`misato`) | 제품 조사 — 참고 앱 · 시장 · 라이브러리 · 정책 |
-| 파츄리 (`patchouli`) | 문서와 코드가 어긋난 곳 찾기 (읽기만) |
-| 헤밍웨이 (`hemingway`) | 블로그 초안 |
-| 잔 (`jeanne`) | 커리어 조사 |
+| SessionStart | Git 변경 상태를 기준으로 잡고 직전 자동 기록의 요약과 위치 제공 |
+| PostToolUse | 편집 도구가 전달한 코드 경로와 파일 지문 기록 |
+| 구현 마무리 | 에이전트가 impact와 quality로 검사 범위를 정하고 로컬 검사 실행 및 결과 기록 |
+| Stop | Git 변경을 대조해 미확인 변경이 있으면 같은 상태에서 한 번만 검증 요청 |
+| PreCompact · SessionEnd | 자동 인계 요약 저장. Stop에서도 갱신 |
+
+자동 기록은 Git에서 제외되는 `.handoffs/_auto/`에 세션별로 남는다. 파일 경로, 지문, Git 기준 커밋과 자기 보고한 결과만 기록하며 대화·명령·출력 본문은 저장하지 않는다. 상세 목표는 handoff로 남긴다. 자동 삭제는 없다. 루트와 바로 아래 Git 저장소, bumang-blog 아래 저장소를 조회한다. sob-vault와 일반 문서는 제외한다. 셸 변경은 Git에 보이는 범위에서만 감지하고 같은 작업 트리의 다른 세션 변경도 포함될 수 있다.
+
+실패나 생략은 별도 표시한다. 이 흐름은 CI 통과를 강제하지 않는다. `BUMANG_VERIFY=off`는 종료 전 재확인만 끈다. 등록과 상태 전이는 `node --test .claude/hooks/tests/workflow.test.cjs`로 확인한다.
+
+## 에이전트 14명
+
+제품 전략은 미사토, 상세 기획은 루루슈, 제품 조사는 로렌스가 맡는다. 루리는 인프라 담당이다. 검토만 요청하면 파일을 바꾸지 않는다. 구현을 맡기면 역할별 작업 범위에서 직접 수정하고 검증한다. 메인 세션은 변경을 통합하고 커밋·푸시·배포를 담당한다. 도구 목록과 별도로 파일·명령 범위는 작업 지침으로 관리한다.
+
+[에이전트 정의](.claude/agents/)마다 시작 자료, 판단 기준, 작업 절차, 완료 검사와 후속 평가가 있다. 메인 세션이 앞선 피드백을 전달하고 결과를 확인한다. [업무별 검증 사례](.claude/agent-evaluations.md)로 지침을 점검할 수 있다.
+
+| 에이전트 | 담당 | 작업 범위 |
+|---|---|---|
+| [미사토](.claude/agents/misato.md) (`misato`) | 제품 전략·PM | 제품 가설, 우선순위, 로드맵, 실험 계획 문서 |
+| [루루슈](.claude/agents/lelouch.md) (`lelouch`) | 서비스 기획 | 요구사항, 사용자 흐름, 정책표, 인수 조건 문서 |
+| [로렌스](.claude/agents/lawrence.md) (`lawrence`) | 제품 조사 | 지정 프로젝트 research/의 새 조사 보고서 한 건 |
+| [튜링](.claude/agents/turing.md) (`turing`) | 아키텍처 | 아키텍처 문서, ADR 초안, 의존성 도식과 전환 계획 |
+| [다빈치](.claude/agents/davinci.md) (`davinci`) | UI·UX 디자인 | 설계 문서, 디자인 토큰 제안, 독립 HTML·CSS·SVG 시안 |
+| [나가토](.claude/agents/nagato.md) (`nagato`) | 백엔드 | 담당 서버 코드, API 계약, DB 스키마와 신규 마이그레이션, 관련 테스트 · 로컬 검사 |
+| [하루히](.claude/agents/haruhi.md) (`haruhi`) | 프론트엔드 | 담당 화면, 컴포넌트, 상태 관리, 스타일과 관련 테스트 · 로컬 검사 |
+| [인](.claude/agents/yin.md) (`yin`) | QA | 테스트 코드, 합성 픽스처, 재현 사례와 검증 보고서 · 로컬 검사 |
+| [루리](.claude/agents/ruri.md) (`ruri`) | 인프라·운영 | 로컬 개발 환경 설정, 컨테이너 정의, CI 구성 초안, 운영 절차서 · 로컬 검사 |
+| [리츠코](.claude/agents/ritsuko.md) (`ritsuko`) | 보안·개인정보 | 지정한 정책, 코드, 비식별 자료의 읽기와 방어 검토 의견 반환 |
+| [이시카와](.claude/agents/ishikawa.md) (`ishikawa`) | 데이터 | 분석 문서, ERD, 조회용 SQL 파일, 집계 코드와 합성 표본 테스트 · 로컬 검사 |
+| [파츄리](.claude/agents/patchouli.md) (`patchouli`) | 문서 정합성 | 지정 문서·설정·Git 이력 대조와 지적 목록 반환 |
+| [헤밍웨이](.claude/agents/hemingway.md) (`hemingway`) | 블로그 집필 | bumang-blog/drafts/의 새 초안 한 편과 그 초안 편집 |
+| [잔](.claude/agents/jeanne.md) (`jeanne`) | 커리어 조사 | 비공개 sob-vault/career/에 새 조사 한 건 |
 
 ## 관장 중인 프로젝트
 
