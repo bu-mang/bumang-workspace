@@ -25,6 +25,8 @@
 /.agents/*
 !/.agents/skills/
 /.handoffs/
+
+# 개인 설정(.codex/config.toml 등)은 로컬에 두고 공용 훅만 추적한다.
 !/.codex/
 /.codex/*
 !/.codex/hooks.json
