@@ -61,6 +61,8 @@ bumang-workspace/      # ← 여기 (로컬 경로는 ~/Work/private · 독립 g
 
 공유 스킬은 `.claude/skills/<이름>/SKILL.md` 한 곳에서 편집하고 `.agents/skills/`에 상대 링크를 둔다. 호출 목록은 README.md 참고. 자동 탐색이 안 되면 해당 정의를 직접 읽는다.
 - 인계는 handoff, 영향 분석은 impact, 독립 검토는 crosscheck, 진행 단계는 roadmap, 지식 공백은 knowledge-gap을 적용한다.
+- 오류 원인 추적은 debug, 실제 웹 동작 검증은 browser-qa, 서비스 배포와 복구는 deploy를 적용한다. Git 푸시만 요청받으면 기존 커밋·푸시 절차를 유지한다. 배포 계획과 실제 실행을 구분한다.
+- 에드는 mobile-qa와 offline-sync, 아로나는 ai-eval과 model-routing, 모모이는 game-balance와 playtest를 사용한다. 해당 작업에서 필요한 정의만 읽는다.
 - 한 역할은 summon, 분담 구현은 crew-play, 결정 토론은 roundtable을 사용한다. 현재 세션의 위임 제한을 따른다.
 - 코드 변경을 마무리할 때 quality를 읽고 관련 로컬 테스트를 실행한다. 실행하지 못한 검사는 이유를 남긴다. 커밋·푸시 전에는 preflight로 대상별 상태를 확인한다.
 

@@ -22,7 +22,7 @@ bumang-workspace/
     ├── agents/        # 따로 떨어져서 일하는 에이전트 18명
     ├── hooks/         # 작업 인계와 검증 · push 계정 확인 · 초안 분절
     ├── scripts/       # pull/push 유틸
-    └── skills/        # 스킬 22개 (아래 표)
+    └── skills/        # 스킬 31개 (아래 표)
 ```
 
 ## "비서"가 하는 일
@@ -63,8 +63,17 @@ Claude Code로 이 루트에서 세션을 열면, 개별 구현자가 아니라 
 | `/summon` | 개인 에이전트 한 명 선택 |
 | [`/retrospective`](.claude/skills/retrospective/SKILL.md) | 당시 결정 근거와 결과를 대조하고 다음 선택의 기준 도출 |
 | [`/alignment`](.claude/skills/alignment/SKILL.md) | 개인 목표와 활동을 대조해 계속·축소·보류할 일 제안 |
+| [`/deploy`](.claude/skills/deploy/SKILL.md) | 배포 준비·복원 리허설·운영 전환·데이터 대조 |
+| [`/debug`](.claude/skills/debug/SKILL.md) | 오류 재현과 환경 차이 분리, 원인 검증 |
+| [`/browser-qa`](.claude/skills/browser-qa/SKILL.md) | Ego에서 실제 웹 사용자 흐름 검증 |
+| [`/mobile-qa`](.claude/skills/mobile-qa/SKILL.md) | 에드 · 모바일 진입·권한·복귀·기기 회귀 |
+| [`/offline-sync`](.claude/skills/offline-sync/SKILL.md) | 에드 · 오프라인 큐·중복·충돌·재전송 검증 |
+| [`/ai-eval`](.claude/skills/ai-eval/SKILL.md) | 아로나 · 동일 표본의 AI 품질 비교와 회귀 집계 |
+| [`/model-routing`](.claude/skills/model-routing/SKILL.md) | 아로나 · 모델 선택·장애 전환·비용 검토 |
+| [`/game-balance`](.claude/skills/game-balance/SKILL.md) | 모모이 · 게임 경제와 전략·난이도 검산 |
+| [`/playtest`](.claude/skills/playtest/SKILL.md) | 모모이 · 플레이 관찰 설계와 실험 결과 분석 |
 
-위 handoff부터 alignment까지 12개는 Claude에서 `/이름`, Codex에서 `$이름`으로 요청한다. 원본은 `.claude/skills/`, Codex 진입점은 `.agents/skills/`의 상대 링크다. 작업 인계는 Git에서 제외되는 `.handoffs/`에 저장한다. 예를 들어 `/handoff SoB 작업 남겨줘` 다음 세션에 `$handoff SoB 이어서 진행해줘`로 재개한다. 구현 마무리에는 quality 지침을 적용한다. 파일 저장마다 테스트를 실행하는 훅은 없다.
+위 handoff부터 playtest까지 21개는 Claude에서 `/이름`, Codex에서 `$이름`으로 요청한다. 원본은 `.claude/skills/`, Codex 진입점은 `.agents/skills/`의 상대 링크다. 작업 인계는 Git에서 제외되는 `.handoffs/`에 저장한다. 예를 들어 `/handoff SoB 작업 남겨줘` 다음 세션에 `$handoff SoB 이어서 진행해줘`로 재개한다. 구현 마무리에는 quality 지침을 적용한다. 파일 저장마다 테스트를 실행하는 훅은 없다.
 
 ## 로컬 작업 흐름
 
